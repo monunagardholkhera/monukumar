@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           YOUTUBE PAGE STYLES (BRAND COLORS)
+           ========================================= */
+        :root {
+            --primary-color: #4687ed;   /* YOUR BLUE */
+            --secondary-color: #ffc107; /* YOUR YELLOW */
+            --yt-dark: #333333;
+            --yt-text: #555555;
+            --bg-light: #f8fbff;
+        }
+
+
+
+        /* --- 1. ANIMATIONS --- */
+        .yt-anim-up, .yt-card, .step-card, .stat-box {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .yt-anim-up.active { opacity: 1; transform: translateY(0); }
+
+        .yt-anim-zoom {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .yt-anim-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* Floating Animation */
+        @keyframes ytFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .yt-floating { animation: ytFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO IMAGE ANIMATION (PULSE) --- */
+        .yt-img-wrapper {
+            position: relative; display: inline-block; width: 90%; z-index: 2;
+            animation: ytMainFloat 5s ease-in-out infinite;
+        }
+        .yt-main-img { width: 100%; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
+
+        /* Play Button (Now Blue) */
+        .play-icon-overlay {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80px; height: 80px; background: var(--primary-color);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 30px; padding-left: 5px; box-shadow: 0 10px 30px rgba(70, 135, 237, 0.4);
+            z-index: 3; cursor: pointer;
+        }
+
+        /* Pulse Rings (Blue) */
+        .play-icon-overlay::before, .play-icon-overlay::after {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--primary-color);
+            animation: pulseRing 2s linear infinite; opacity: 0; z-index: -1;
+        }
+        .play-icon-overlay::after { animation-delay: 0.6s; }
+
+        @keyframes pulseRing {
+            0% { width: 100%; height: 100%; opacity: 0.8; }
+            100% { width: 220%; height: 220%; opacity: 0; }
+        }
+        @keyframes ytMainFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        @keyframes ytCardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- 3. HERO SECTION --- */
+        .yt-hero {
+            position: relative; padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            overflow: hidden;
+        }
+
+        /* Background Blobs (Blue & Yellow) */
+        .yt-blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; }
+        .blob-1 { width: 450px; height: 450px; background: rgba(70, 135, 237, 0.15); top: -80px; right: -80px; }
+        .blob-2 { width: 300px; height: 300px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -50px; }
+
+        .yt-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--primary-color);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .yt-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--yt-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .yt-highlight {
+            background: linear-gradient(to right, var(--primary-color), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .yt-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-yt-blue {
+            background: var(--primary-color); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-yt-blue:hover { transform: translateY(-3px); background: var(--secondary-color); color: #fff; }
+
+        .btn-yt-outline {
+            border: 2px solid #ddd; color: var(--yt-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-yt-outline:hover { border-color: var(--secondary-color); background: #fff; color: #333; }
+
+        /* Visuals Container */
+        .yt-visual { position: relative; height: 400px; display: flex; align-items: center; justify-content: center; }
+        
+        .yt-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px; border: 1px solid #f0f0f0;
+        }
+        .card-subs { top: 15%; left: -5%; animation: ytCardFloat 5s infinite ease-in-out; color: var(--primary-color); }
+        .card-views { bottom: 15%; right: -5%; animation: ytCardFloat 6s infinite ease-in-out reverse; color: var(--secondary-color); }
+
+        /* --- 4. SECTIONS & CARDS --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-yt { background: var(--bg-light); }
+
+        .yt-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .yt-card:hover {
+            transform: translateY(-10px); border-color: var(--primary-color);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .yt-icon {
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; color: #fff;
+        }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+        
+        /* Process */
+        .step-card {
+            background: #fff; padding: 25px; border-radius: 15px; border: 1px solid #f0f0f0;
+            text-align: center; transition: 0.3s; height: 100%;
+        }
+        .step-card:hover { border-color: var(--secondary-color); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .step-num { font-size: 40px; font-weight: 900; opacity: 0.2; color: var(--primary-color); margin-bottom: 10px; }
+
+        /* Stats */
+        .stat-box { text-align: center; padding: 20px; }
+        .stat-box h3 { font-size: 40px; font-weight: 800; color: var(--primary-color); margin-bottom: 5px; }
+        .stat-box span { color: var(--secondary-color); }
+
+        /* CTA & FAQ */
+        .yt-cta {
+            background: linear-gradient(135deg, var(--primary-color), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--primary-color); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* Modal */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--primary-color); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .yt-hero { padding-top: 100px; text-align: center; }
+            .yt-title { font-size: 2.5rem; }
+            .yt-desc { margin: 0 auto 30px auto; }
+            .yt-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-yt-blue, .btn-yt-outline { width: 80%; margin: 0 !important; }
+            
+            .yt-visual { height: 350px; margin-bottom: 40px; }
+            .yt-img-wrapper { width: 70%; }
+            .play-icon-overlay { width: 60px; height: 60px; font-size: 24px; }
+            
+            .yt-float-card { padding: 10px; font-size: 12px; }
+            .card-subs { left: 0; }
+            .card-views { right: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="dynamic-header-container"></div>
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>YouTube Marketing</h1>
+            <p class="subtitle">
+                Grow your channel, views, and revenue.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                YouTube
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <section class="yt-hero">
+        <div class="yt-blob blob-1"></div>
+        <div class="yt-blob blob-2"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="yt-visual yt-anim-zoom">
+                        <div class="yt-img-wrapper">
+                            <img src="Image/Services/you.png" alt="YouTube Growth" class="yt-main-img">
+                            <div class="play-icon-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="yt-float-card card-subs"><i class="fab fa-youtube"></i> 100k+ Subs</div>
+                        <div class="yt-float-card card-views"><i class="fas fa-eye"></i> 1M+ Views</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="yt-anim-up">
+                        <span class="yt-badge"><i class="fas fa-play"></i> Video Marketing</span>
+                        <h1 class="yt-title">Dominate the <br><span class="yt-highlight">World's Stage</span></h1>
+                        <p class="yt-desc">
+                            Don't just upload videos; create a movement. We optimize your channel, create viral content strategies, and run targeted ads to turn viewers into loyal subscribers.
+                        </p>
+                        
+                        <div class="yt-btn-group">
+                            <a href="contact.html" class="btn-yt-blue" onclick="openBagModal('YouTube Growth')">Explode My Channel <i class="fas fa-arrow-right ms-2"></i></a>
+                            <a href="#services" class="btn-yt-outline ms-3">Our Services</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-box yt-anim-up">
+                        <h3>2nd</h3>
+                        <p>Largest Search Engine</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box yt-anim-up">
+                        <h3><span>82%</span></h3>
+                        <p>Of Internet Traffic is Video</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box yt-anim-up">
+                        <h3>High</h3>
+                        <p>Conversion Rate for Brands</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-yt" id="services">
+        <div class="container">
+            <div class="text-center mb-5 yt-anim-up">
+                <h2 class="fw-bold" style="color:var(--yt-dark)">Our YouTube <span class="yt-highlight">Services</span></h2>
+                <p class="text-muted">Everything you need to grow from 0 to Silver Button.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="yt-card yt-anim-up">
+                        <div class="yt-icon bg-blue"><i class="fas fa-video"></i></div>
+                        <h4>Channel Management</h4>
+                        <p>Complete handling of uploads, scheduling, community posts, and comment moderation.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="yt-card yt-anim-up">
+                        <div class="yt-icon bg-yellow"><i class="fas fa-search"></i></div>
+                        <h4>Video SEO</h4>
+                        <p>Optimizing titles, tags, descriptions, and thumbnails to rank #1 on YouTube Search.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="yt-card yt-anim-up">
+                        <div class="yt-icon bg-blue"><i class="fas fa-ad"></i></div>
+                        <h4>YouTube Ads</h4>
+                        <p>Running Skippable (TrueView) and Discovery ads to target your ideal customers instantly.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="yt-card yt-anim-up">
+                        <div class="yt-icon bg-yellow"><i class="fas fa-magic"></i></div>
+                        <h4>Content Strategy</h4>
+                        <p>Scriptwriting and topic research to create videos that hold retention and go viral.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="yt-card yt-anim-up">
+                        <div class="yt-icon bg-blue"><i class="fas fa-photo-video"></i></div>
+                        <h4>Video Editing</h4>
+                        <p>Professional editing with motion graphics, captions, and sound design to keep engagement high.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="yt-card yt-anim-up">
+                        <div class="yt-icon bg-yellow"><i class="fas fa-handshake"></i></div>
+                        <h4>Influencer Marketing</h4>
+                        <p>Partnering with famous YouTubers to shoutout your product or service.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 yt-anim-up">
+                <h2 class="fw-bold">Roadmap to <span class="text-primary">Success</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6"><div class="step-card yt-anim-up"><h1 class="step-num">01</h1><h5>Audit</h5><p class="small text-muted">Analyzing channel gaps.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="step-card yt-anim-up"><h1 class="step-num">02</h1><h5>Create</h5><p class="small text-muted">High-quality production.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="step-card yt-anim-up"><h1 class="step-num">03</h1><h5>Optimize</h5><p class="small text-muted">SEO & Thumbnails.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="step-card yt-anim-up"><h1 class="step-num">04</h1><h5>Promote</h5><p class="small text-muted">Ads & Sharing.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-yt">
+        <div class="container">
+            <div class="text-center mb-5 yt-anim-up">
+                <h2 class="fw-bold">Common <span class="text-primary">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 yt-anim-up">
+                    <div class="accordion" id="ytAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q1"><strong>How fast can I get monetized?</strong></button></h2>
+                            <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">It depends on content frequency. With our optimization, many clients reach 1k subs & 4k hours within 3-6 months.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q2"><strong>Are YouTube Ads expensive?</strong></button></h2>
+                            <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">No, YouTube views are often cheaper than Facebook (CPV can be as low as ₹0.10 - ₹0.50), making it highly cost-effective.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="yt-cta yt-anim-up">
+        <div class="container text-center">
+            <h2>Ready to Be the Next Big Thing?</h2>
+            <p class="mb-4 opacity-75">Start your YouTube journey with professional guidance.</p>
+            <a href="contact.html" class="btn-yt-blue" style="background: #fff; color: var(--primary-color);" onclick="openBagModal('YouTube Quote')">Get Free Audit</a>
+        </div>
+    </section>
+
+
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.yt-anim-up, .yt-anim-zoom, .yt-card, .step-card, .stat-box').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

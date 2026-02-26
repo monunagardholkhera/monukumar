@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           SMM PAGE SPECIFIC STYLES
+           ========================================= */
+        :root {
+            --smm-primary: #4687ed;   /* Brand Blue */
+            --smm-secondary: #ffc107; /* Brand Yellow */
+            --smm-dark: #333333;
+            --smm-text: #555555;
+            --smm-bg-light: #f4f9ff;
+        }
+
+   
+        /* --- 1. ANIMATIONS --- */
+        .smm-anim-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .smm-anim-up.active { opacity: 1; transform: translateY(0); }
+
+        .smm-anim-zoom {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .smm-anim-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* Floating Animation */
+        @keyframes smmFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .smm-floating { animation: smmFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO SECTION --- */
+        .smm-hero {
+            position: relative; padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            overflow: hidden;
+        }
+
+        /* Background Blobs */
+        .smm-blob { position: absolute; border-radius: 50%; filter: blur(90px); z-index: 0; }
+        .blob-1 { width: 450px; height: 450px; background: rgba(70, 135, 237, 0.15); top: -80px; right: -80px; }
+        .blob-2 { width: 300px; height: 300px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -50px; }
+
+        .smm-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--smm-primary);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .smm-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--smm-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .smm-highlight {
+            background: linear-gradient(to right, var(--smm-primary), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .smm-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-smm-primary {
+            background: var(--smm-primary); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-smm-primary:hover { transform: translateY(-3px); background: var(--smm-secondary); color: #fff; }
+
+        .btn-smm-outline {
+            border: 2px solid #ddd; color: var(--smm-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-smm-outline:hover { border-color: var(--smm-secondary); background: #fff; color: #333; }
+
+        /* Visuals */
+        .smm-visual { position: relative; height: 450px; display: flex; align-items: center; justify-content: center; }
+        .smm-main-img { width: 90%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); }
+        
+        .smm-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px;
+        }
+        .card-like { top: 20%; left: 0; animation: smmFloat 5s infinite; color: var(--smm-primary); }
+        .card-share { bottom: 20%; right: 0; animation: smmFloat 6s infinite reverse; color: var(--smm-secondary); }
+
+        /* --- 3. SERVICES SECTION --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-smm { background: var(--smm-bg-light); }
+
+        .smm-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .smm-card:hover {
+            transform: translateY(-10px); border-color: var(--smm-primary);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .smm-icon {
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; color: #fff;
+        }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+        .bg-pink { background: linear-gradient(135deg, #e1306c, #c13584); } /* Instagram vibe */
+
+        /* --- 4. PLATFORMS & STATS --- */
+        .plat-box {
+            background: #fff; padding: 20px; border-radius: 15px; border: 1px solid #f0f0f0;
+            text-align: center; transition: 0.3s; margin-bottom: 20px;
+        }
+        .plat-box:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-color: var(--smm-secondary); }
+        
+        .stat-item {
+            text-align: center; padding: 30px; background: #fff; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;
+        }
+        .stat-item h3 { font-size: 36px; font-weight: 800; color: var(--smm-primary); margin-bottom: 5px; }
+
+        /* --- 5. CTA & FAQ --- */
+        .smm-cta {
+            background: linear-gradient(135deg, var(--smm-primary), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--smm-primary); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* --- 6. MODAL --- */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--smm-primary); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- 7. MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .smm-hero { padding-top: 100px; text-align: center; }
+            .smm-title { font-size: 2.5rem; }
+            .smm-desc { margin: 0 auto 30px auto; }
+            .smm-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-smm-primary, .btn-smm-outline { width: 80%; margin: 0 !important; }
+            
+            .smm-visual { height: 350px; margin-bottom: 40px; }
+            .smm-main-img { width: 70%; }
+            
+            .comparison-table { min-width: 600px; overflow-x: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="dynamic-header-container"></div>
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>Social Media Marketing</h1>
+            <p class="subtitle">
+               Ignite your brand presence and engage real customers.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                S M M
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+    <section class="smm-hero">
+        <div class="smm-blob blob-1"></div>
+        <div class="smm-blob blob-2"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="smm-visual smm-anim-zoom">
+                        <img src="Image/Services/smm.png" alt="SMM Growth" class="smm-main-img smm-floating">
+                        <div class="smm-float-card card-like"><i class="fas fa-thumbs-up"></i> 10k+ Likes</div>
+                        <div class="smm-float-card card-share"><i class="fas fa-share-alt"></i> Viral Reach</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="smm-anim-up">
+                        <span class="smm-badge"><i class="fas fa-bullhorn"></i> Digital Growth</span>
+                        <h1 class="smm-title">Turn Likes Into <br><span class="smm-highlight">Loyal Customers</span></h1>
+                        <p class="smm-desc">
+                            We don't just post content; we build communities. Our data-driven Social Media strategies ensure your brand gets seen, heard, and loved by the right audience.
+                        </p>
+                        
+                        <div class="smm-btn-group">
+                            <a href="contact.html" class="btn-smm-primary" onclick="openBagModal('SMM Boost')">Boost My Brand <i class="fas fa-rocket ms-2"></i></a>
+                            <a href="#services" class="btn-smm-outline ms-3">Our Strategies</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-item smm-anim-up">
+                        <h3>500%</h3>
+                        <p>Increase in Reach</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item smm-anim-up">
+                        <h3>3x</h3>
+                        <p>Better Engagement</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item smm-anim-up">
+                        <h3>ROI</h3>
+                        <p>Driven Campaigns</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-smm" id="services">
+        <div class="container">
+            <div class="text-center mb-5 smm-anim-up">
+                <h2 class="fw-bold" style="color:var(--smm-dark)">Our SMM <span class="smm-highlight">Services</span></h2>
+                <p class="text-muted">Comprehensive solutions for Facebook, Instagram, LinkedIn & More.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="smm-card smm-anim-up">
+                        <div class="smm-icon bg-blue"><i class="fas fa-pen-nib"></i></div>
+                        <h4>Content Strategy</h4>
+                        <p>Creating viral-worthy reels, posts, and stories that resonate with your target audience.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="smm-card smm-anim-up">
+                        <div class="smm-icon bg-yellow"><i class="fas fa-ad"></i></div>
+                        <h4>Paid Ad Campaigns</h4>
+                        <p>High-ROI Facebook & Instagram ads targeting specific demographics for instant leads.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="smm-card smm-anim-up">
+                        <div class="smm-icon bg-pink"><i class="fab fa-instagram"></i></div>
+                        <h4>Influencer Marketing</h4>
+                        <p>Collaborating with niche influencers to boost your brand credibility and reach.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="smm-card smm-anim-up">
+                        <div class="smm-icon bg-yellow"><i class="fas fa-users"></i></div>
+                        <h4>Community Management</h4>
+                        <p>Engaging with your followers, replying to comments, and building a loyal fan base.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="smm-card smm-anim-up">
+                        <div class="smm-icon bg-blue"><i class="fas fa-chart-pie"></i></div>
+                        <h4>Analytics & Reporting</h4>
+                        <p>Detailed weekly reports showing growth in followers, engagement, and clicks.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="smm-card smm-anim-up">
+                        <div class="smm-icon bg-pink"><i class="fas fa-paint-brush"></i></div>
+                        <h4>Brand Design</h4>
+                        <p>Designing cohesive grids, highlights, and banners to give your profile a premium look.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 smm-anim-up">
+                    <span class="smm-badge">Platforms</span>
+                    <h2 class="fw-bold mb-3">Where We Make You <span class="smm-highlight">Famous</span></h2>
+                    <p class="text-muted">We optimize your presence across all major social networks.</p>
+                    <a href="contact.html" class="btn btn-smm-primary mt-3" onclick="openBagModal('Platform Query')">Get Started</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-4 col-md-3 text-center"><div class="plat-box smm-anim-up"><i class="fab fa-facebook fa-2x text-primary"></i><p class="small mt-2 mb-0">Facebook</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="plat-box smm-anim-up"><i class="fab fa-instagram fa-2x text-danger"></i><p class="small mt-2 mb-0">Instagram</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="plat-box smm-anim-up"><i class="fab fa-linkedin fa-2x text-primary"></i><p class="small mt-2 mb-0">LinkedIn</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="plat-box smm-anim-up"><i class="fab fa-twitter fa-2x text-info"></i><p class="small mt-2 mb-0">Twitter</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="plat-box smm-anim-up"><i class="fab fa-youtube fa-2x text-danger"></i><p class="small mt-2 mb-0">YouTube</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="plat-box smm-anim-up"><i class="fab fa-pinterest fa-2x text-danger"></i><p class="small mt-2 mb-0">Pinterest</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-smm">
+        <div class="container">
+            <div class="text-center mb-5 smm-anim-up">
+                <h2 class="fw-bold">Common <span class="smm-highlight">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 smm-anim-up">
+                    <div class="accordion" id="smmAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q1"><strong>Do I need ads to grow?</strong></button></h2>
+                            <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">Organic growth is great, but paid ads (Facebook/Instagram Ads) accelerate your reach and bring instant leads. We recommend a hybrid approach.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q2"><strong>How many posts per week?</strong></button></h2>
+                            <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">We typically recommend 3-5 high-quality posts per week, along with daily stories to keep your audience engaged.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="smm-cta smm-anim-up">
+        <div class="container text-center">
+            <h2>Ready to Go Viral?</h2>
+            <p class="mb-4 opacity-75">Let's build a brand that people love to follow.</p>
+            <a href="contact.html" class="btn-smm-primary" style="background: #fff; color: var(--smm-primary);" onclick="openBagModal('SMM Quote')">Get Free Audit</a>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-3">
+                <img src="Image/mascot.png" alt="Gudda" style="width: 80px;">
+            </div>
+            <div class="form-header text-center mb-3">
+                <h4>🚀 Grow: <span id="magicJobTitle">Your Brand</span></h4>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-2">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" class="magic-input" placeholder="Name" required></div>
+                    <div class="col-md-6"><input type="tel" class="magic-input" placeholder="Phone" required></div>
+                    <div class="col-12"><input type="email" class="magic-input" placeholder="Email" required></div>
+                    <div class="col-12"><input type="text" class="magic-input" placeholder="Instagram/Facebook Link"></div>
+                    <div class="col-12"><button type="submit" class="btn-magic">Start Growth</button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC (Intersection Observer)
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); // Add active class
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Select elements
+            document.querySelectorAll('.smm-anim-up, .smm-anim-zoom, .smm-card, .stat-item, .plat-box').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

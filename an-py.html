@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website
+        Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* =========================================
+   ANGULAR / PYTHON PAGE STYLES
+   ========================================= */
+
+    /* 1. Body & Background */
+    .ap-page-body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        color: var(--text-body);
+        background: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* 2. Scroll Animations */
+    .ap-anim-up,
+    .ap-card,
+    .ap-feature-box,
+    .tech-card {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .ap-anim-fade,
+    .comparison-table-wrapper {
+        opacity: 0;
+        transition: opacity 1.2s ease-out;
+    }
+
+    .ap-anim-zoom {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .in-view {
+        opacity: 1 !important;
+        transform: translateY(0) scale(1) !important;
+    }
+
+    /* 3. HERO SECTION */
+    .ap-hero-section {
+        position: relative;
+        padding: 140px 0 100px;
+        background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    /* Circuit/Grid Overlay */
+    .ap-grid-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+            linear-gradient(rgba(70, 135, 237, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(70, 135, 237, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Animated Blobs */
+    .ap-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        z-index: -1;
+        animation: apFloat 10s infinite alternate;
+    }
+
+    .blob-blue {
+        width: 500px;
+        height: 500px;
+        top: -100px;
+        right: -100px;
+        background: rgba(70, 135, 237, 0.1);
+    }
+
+    .blob-yellow {
+        width: 400px;
+        height: 400px;
+        bottom: 0;
+        left: -100px;
+        background: rgba(255, 193, 7, 0.1);
+        animation-delay: -5s;
+    }
+
+    @keyframes apFloat {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(30px, 40px);
+        }
+    }
+
+    /* Text Styles */
+    .ap-badge {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        border: 1px solid rgba(70, 135, 237, 0.2);
+        padding: 8px 15px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .ap-hero-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin-bottom: 20px;
+    }
+
+    .ap-text-highlight {
+        background: linear-gradient(to right, var(--primary-color), #2196f3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .ap-hero-desc {
+        font-size: 1.1rem;
+        color: var(--text-body);
+        margin-bottom: 30px;
+        max-width: 500px;
+    }
+
+    /* Buttons */
+    .btn-ap-blue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-color);
+        color: #fff;
+        padding: 14px 35px;
+        border-radius: 60px;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 5px 15px rgba(70, 135, 237, 0.3);
+        transition: 0.3s;
+    }
+
+    .btn-ap-blue:hover {
+        transform: translateY(-3px);
+        background: var(--secondary-color);
+        color: #fff;
+    }
+
+    .btn-ap-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #ddd;
+        color: var(--text-heading);
+        padding: 12px 25px;
+        border-radius: 60px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: 0.3s;
+    }
+
+    .btn-ap-outline:hover {
+        border-color: var(--secondary-color);
+        color: #333;
+        background: var(--secondary-color);
+    }
+
+    /* Metrics & Visuals */
+    .ap-metrics {
+        display: flex;
+        gap: 30px;
+        border-top: 1px solid #eee;
+        padding-top: 25px;
+    }
+
+    .a-metric h4 {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--primary-color);
+        margin: 0;
+    }
+
+    .a-metric p {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .ap-visual-box {
+        position: relative;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ap-main-img {
+        width: 85%;
+        z-index: 2;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+    }
+
+    .ap-float-anim {
+        animation: apUpDown 4s ease-in-out infinite;
+    }
+
+    @keyframes apUpDown {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    .ap-float-card {
+        position: absolute;
+        background: #fff;
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid #eee;
+        font-weight: 700;
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+        font-size: 14px;
+    }
+
+    .card-ang {
+        top: 15%;
+        left: 0;
+        animation: apUpDown 5s infinite 0.5s;
+        color: var(--primary-color);
+    }
+
+    .card-py {
+        bottom: 20%;
+        right: 0;
+        animation: apUpDown 4s infinite 1s;
+        color: var(--secondary-color);
+    }
+
+    /* 4. FEATURES & SERVICES */
+    .ap-heading {
+        font-weight: 800;
+        color: var(--text-heading);
+    }
+
+    .ap-subhead {
+        color: var(--text-body);
+        font-size: 18px;
+    }
+
+    .ap-feature-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        text-align: center;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .ap-feature-box:hover {
+        transform: translateY(-5px);
+        border-bottom: 4px solid var(--primary-color);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .ap-icon {
+        font-size: 32px;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+
+    .ap-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 30px;
+        border: 1px solid #eee;
+        height: 100%;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ap-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(70, 135, 237, 0.1);
+    }
+
+    .ap-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 0;
+        background: var(--primary-color);
+        transition: 0.3s;
+    }
+
+    .ap-card:hover::before {
+        height: 100%;
+    }
+
+    .ap-icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .icon-blue {
+        background: rgba(70, 135, 237, 0.1);
+        color: var(--primary-color);
+    }
+
+    .icon-yellow {
+        background: rgba(255, 193, 7, 0.1);
+        color: var(--secondary-color);
+    }
+
+    /* 5. TECH STACK & COMPARISON */
+    .tech-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #f0f0f0;
+        transition: 0.3s;
+        margin-bottom: 20px;
+    }
+
+    .tech-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-color: var(--primary-color);
+    }
+
+    .bg-light-ap {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        border-radius: 10px 10px 0 0;
+    }
+
+    .ap-cta-banner {
+        background: linear-gradient(135deg, var(--primary-color), #2b5db8);
+        padding: 80px 0;
+        color: #fff;
+        margin-top: 50px;
+    }
+
+    .ap-accordion .accordion-button:not(.collapsed) {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        box-shadow: none;
+    }
+
+    /* 6. RESPONSIVE */
+    @media (max-width: 991px) {
+        .ap-hero-section {
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .ap-btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-ap-blue,
+        .btn-ap-outline {
+            width: 80%;
+            margin: 0 !important;
+        }
+
+        .ap-visual-box {
+            height: 300px;
+            margin-bottom: 40px;
+        }
+
+        .ap-main-img {
+            width: 60%;
+        }
+    }
+</style>
+
+<body>
+    <div id="dynamic-header-container"></div>
+
+
+
+
+
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+        <div class="container">
+
+            <div class="text-content">
+                <h1>Secure & Scalable Angular + Python</h1>
+                <p class="subtitle">
+                    Web apps that use Python backend to perform AI tasks like chatbots, prediction, and automation.
+                </p>
+
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>›</span>
+                    Angular + Python
+                </div>
+            </div>
+
+            <div class="visual-content">
+                <div class="tech-ring">
+                    <div class="ring-1"></div>
+                    <div class="ring-2"></div>
+                    <div class="ring-3"></div>
+                    <div class="particle p1"></div>
+                    <div class="particle p2"></div>
+                    <div class="particle p3"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="ap-hero-section">
+
+        <div class="ap-grid-overlay"></div>
+        <div class="ap-blob blob-blue"></div>
+        <div class="ap-blob blob-yellow"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="ap-visual-box ap-anim-zoom">
+                        <img src="Image/Services/an-py.png"
+                            alt="Angular Python Dev" class="ap-main-img ap-float-anim">
+
+                        <div class="ap-float-card card-ang">
+                            <i class="fab fa-angular text-primary"></i> <span>Angular 17+</span>
+                        </div>
+                        <div class="ap-float-card card-py">
+                            <i class="fab fa-python text-warning"></i> <span>Python / Django</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <span class="ap-badge ap-anim-up">
+                        <i class="fas fa-building me-2"></i> Enterprise Solutions
+                    </span>
+
+                    <h1 class="ap-hero-title ap-anim-up">
+                        Secure & Scalable <br>
+                        <span class="ap-text-highlight">Angular + Python</span>
+                    </h1>
+
+                    <p class="ap-hero-desc ap-anim-up">
+                        Leverage the structured architecture of Angular for Frontend and the raw power of Python for
+                        Backend. We build heavy-lifting web applications, AI-ready dashboards, and enterprise platforms.
+                    </p>
+
+                    <div class="ap-btn-group ap-anim-up">
+                        <a href="contact.html" class="btn btn-ap-blue" onclick="openBagModal('Angular/Python Inquiry')">
+                            Start Enterprise Project <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                        <a href="#stack" class="btn btn-ap-outline ms-3">
+                            View Tech Stack
+                        </a>
+                    </div>
+
+                    <div class="ap-metrics mt-4 ap-anim-up">
+                        <div class="a-metric">
+                            <h4>TypeSafe</h4>
+                            <p>Architecture</p>
+                        </div>
+                        <div class="a-metric">
+                            <h4>AI-Ready</h4>
+                            <p>Backend</p>
+                        </div>
+                        <div class="a-metric">
+                            <h4>Secure</h4>
+                            <p>API Integration</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="ap-heading ap-anim-up">Why <span class="text-primary">Angular & Python?</span></h2>
+                <p class="ap-subhead ap-anim-up">The choice of Fortune 500 companies.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="ap-feature-box ap-anim-up">
+                        <div class="ap-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Unmatched Security</h3>
+                        <p>Angular's built-in XSS protection coupled with Python's secure frameworks makes your app
+                            bulletproof.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ap-feature-box ap-anim-up">
+                        <div class="ap-icon"><i class="fas fa-brain"></i></div>
+                        <h3>AI & Data Capabilities</h3>
+                        <p>With Python at the backend, we can easily integrate Machine Learning models and Data
+                            Analytics into your web app.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ap-feature-box ap-anim-up">
+                        <div class="ap-icon"><i class="fas fa-cubes"></i></div>
+                        <h3>Modular Structure</h3>
+                        <p>Angular's component-based structure ensures that large-scale applications remain organized
+                            and easy to maintain.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f8fbff;" id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="ap-heading ap-anim-up">Our <span class="ap-text-highlight">Expertise</span></h2>
+                <p class="ap-subhead ap-anim-up">Building complex systems with simplicity.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="ap-card ap-anim-up">
+                        <div class="ap-icon-box icon-blue"><i class="fab fa-angular"></i></div>
+                        <h3>Enterprise Web Apps</h3>
+                        <p>Large-scale dashboards and CRM systems built with Angular for superior performance and
+                            stability.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ap-card ap-anim-up">
+                        <div class="ap-icon-box icon-yellow"><i class="fab fa-python"></i></div>
+                        <h3>Python API Development</h3>
+                        <p>Robust REST and GraphQL APIs using Django or FastAPI to power your web and mobile platforms.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ap-card ap-anim-up">
+                        <div class="ap-icon-box icon-blue"><i class="fas fa-chart-line"></i></div>
+                        <h3>Data Visualization</h3>
+                        <p>Visualizing complex Python-processed data on beautiful Angular charts and grids.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ap-card ap-anim-up">
+                        <div class="ap-icon-box icon-yellow"><i class="fas fa-robot"></i></div>
+                        <h3>AI Integrated Web</h3>
+                        <p>Web apps that use Python backend to perform AI tasks like chatbots, prediction, and
+                            automation.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ap-card ap-anim-up">
+                        <div class="ap-icon-box icon-blue"><i class="fas fa-sync"></i></div>
+                        <h3>Migration Services</h3>
+                        <p>Upgrading legacy AngularJS apps to modern Angular 17+ with a secure Python backend.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ap-card ap-anim-up">
+                        <div class="ap-icon-box icon-yellow"><i class="fas fa-cloud"></i></div>
+                        <h3>Cloud Deployment</h3>
+                        <p>Deploying your Angular-Python stack on AWS/Google Cloud with Docker and Kubernetes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white" id="stack">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 ap-anim-fade">
+                    <span class="ap-badge">Our Toolkit</span>
+                    <h2 class="ap-heading mb-3">Powered By <span class="text-primary">Modern Tech</span></h2>
+                    <p class="text-muted">We use a mature and battle-tested technology stack to ensure your application
+                        runs without fail.</p>
+                    <a href="contact.html" class="btn btn-ap-blue mt-3"
+                        onclick="openBagModal('Tech Consultation')">Consult Experts</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fab fa-angular fa-2x text-primary"></i>
+                                <p>Angular</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fab fa-python fa-2x text-warning"></i>
+                                <p>Python</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fas fa-leaf fa-2x text-success"></i>
+                                <p>Django</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fas fa-tachometer-alt fa-2x text-primary"></i>
+                                <p>FastAPI</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fas fa-database fa-2x text-primary"></i>
+                                <p>PostgreSQL</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fab fa-js fa-2x text-warning"></i>
+                                <p>TypeScript</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fab fa-docker fa-2x text-primary"></i>
+                                <p>Docker</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card ap-anim-up"><i class="fas fa-server fa-2x text-dark"></i>
+                                <p>Nginx</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #fcfcfc;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="ap-heading ap-anim-up">Why <span class="text-primary">Nain Softech?</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="comparison-table-wrapper ap-anim-fade">
+                        <table class="table table-borderless comparison-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Features</th>
+                                    <th class="text-center text-muted">Others</th>
+                                    <th class="text-center text-primary bg-light-ap highlight-col">Nain Softech</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Code Quality</strong></td>
+                                    <td class="text-center">JavaScript (Untyped)</td>
+                                    <td class="text-center fw-bold highlight-col">TypeScript (Strict & Safe)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scalability</strong></td>
+                                    <td class="text-center">Limited</td>
+                                    <td class="text-center fw-bold highlight-col">Enterprise Grade</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Backend Power</strong></td>
+                                    <td class="text-center">Basic Logic</td>
+                                    <td class="text-center fw-bold highlight-col">Data Science Ready</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f8fbff;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="ap-heading ap-anim-up">Expert <span class="text-primary">Answers</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 ap-anim-up">
+                    <div class="accordion" id="apAccordion">
+                        <div class="accordion-item ap-accordion">
+                            <h2 class="accordion-header"><button class="accordion-button" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#aq1"><strong>Why use Angular over
+                                        React?</strong></button></h2>
+                            <div id="aq1" class="accordion-collapse collapse show">
+                                <div class="accordion-body">Angular is a full-fledged framework (batteries included)
+                                    ideal for large, complex enterprise applications, whereas React is a library often
+                                    needing extra tools.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item ap-accordion">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#aq2"><strong>Can Python handle high
+                                        traffic?</strong></button></h2>
+                            <div id="aq2" class="accordion-collapse collapse">
+                                <div class="accordion-body">Yes! With frameworks like FastAPI and proper architecture
+                                    (using Nginx/Gunicorn), Python is incredibly fast and powers sites like Instagram
+                                    and Pinterest.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ap-cta-banner ap-anim-fade">
+        <div class="container text-center">
+            <h2>Need a Powerful Enterprise Solution?</h2>
+            <p>Let's build a secure and scalable platform together.</p>
+            <a href="contact.html"
+                class="btn btn-light btn-lg fw-bold text-primary rounded-pill px-5 shadow-lg text-decoration-none"
+                onclick="openBagModal('Enterprise Project')">
+                Get a Quote
+            </a>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="gudda-wrapper" id="guddaBox">
+                <img src="Image/mascot.png" alt="Gudda" class="gudda-img">
+            </div>
+            <div class="magic-form-box" id="bagForm">
+                <div class="form-header">
+                    <h4>🐍 Build: <span id="magicJobTitle" class="highlight-job">Angular/Python</span></h4>
+                    <p class="small text-muted">Tell us about your project.</p>
+                </div>
+                <form id="magicCareerForm">
+                    <div class="row g-3">
+                        <input type="hidden" id="magicPosition">
+                        <div class="col-md-6"><input type="text" id="magicName" class="magic-input" placeholder="Name"
+                                required></div>
+                        <div class="col-md-6"><input type="tel" id="magicPhone" class="magic-input" placeholder="Phone"
+                                required></div>
+                        <div class="col-12"><input type="email" id="magicEmail" class="magic-input" placeholder="Email"
+                                required></div>
+                        <div class="col-12"><textarea id="magicReq" class="magic-input" rows="2"
+                                placeholder="Project details..."></textarea></div>
+                        <div class="col-12"><button type="submit" class="btn-magic-submit">Submit Request <i
+                                    class="fab fa-python ms-2"></i></button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.ap-anim-up, .ap-anim-fade, .ap-anim-zoom, .ap-card, .ap-feature-box, .tech-card').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

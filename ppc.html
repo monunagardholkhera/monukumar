@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website
+        Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+        /* =========================================
+           PREMIUM PPC PACKAGE STYLES
+           ========================================= */
+        :root {
+            --ns-blue: #4687ed;
+            --ns-yellow: #ffc107;
+            --ns-dark: #222222;
+            --ns-text: #555555;
+            --ns-bg-light: #f4f9ff;
+        }
+
+
+        /* --- Section Container & Bg Animation --- */
+        .ns-pricing-section {
+            position: relative;
+            padding: 100px 0;
+            background: linear-gradient(180deg, #ffffff 0%, var(--ns-bg-light) 100%);
+            overflow: hidden;
+        }
+
+        .ns-blob {
+            position: absolute; border-radius: 50%; filter: blur(90px); z-index: 0;
+            animation: nsFloatBlob 12s infinite alternate ease-in-out;
+        }
+        .ns-blob-1 { width: 400px; height: 400px; background: rgba(70, 135, 237, 0.08); top: -100px; left: -100px; }
+        .ns-blob-2 { width: 350px; height: 350px; background: rgba(255, 193, 7, 0.12); bottom: -50px; right: -50px; animation-delay: -6s; }
+
+        @keyframes nsFloatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        .ns-container { position: relative; z-index: 2; }
+
+        /* --- Headings --- */
+        .ns-pkg-title {
+            font-size: 2.5rem; font-weight: 800; color: var(--ns-dark);
+            margin-bottom: 15px; text-align: center;
+        }
+        .ns-pkg-highlight { color: var(--ns-blue); }
+        .ns-pkg-desc {
+            font-size: 1.1rem; color: var(--ns-text); text-align: center;
+            margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto;
+        }
+
+        /* --- Pricing Cards (EQUAL HEIGHT LOGIC) --- */
+        .ns-row-eq-height {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .ns-col-stretch {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .ns-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 0;
+            border: 1px solid #eee;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ns-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(70, 135, 237, 0.15);
+            border-color: var(--ns-blue);
+        }
+
+        /* Popular Plan Highlighting */
+        .ns-card.ns-popular {
+            border: 2px solid var(--ns-blue);
+            transform: scale(1.03);
+            z-index: 2;
+            box-shadow: 0 25px 60px rgba(70, 135, 237, 0.15);
+        }
+        .ns-card.ns-popular:hover { transform: scale(1.03) translateY(-10px); }
+
+        .ns-badge {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            background: var(--ns-yellow); color: #000;
+            padding: 6px 20px; font-weight: 700; font-size: 12px;
+            border-radius: 0 0 12px 12px; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* Card Content */
+        .ns-card-header {
+            padding: 40px 30px 20px;
+            text-align: center;
+            background: #fff;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .ns-plan-name { font-size: 24px; font-weight: 700; color: var(--ns-dark); margin-bottom: 10px; }
+        .ns-price { font-size: 36px; font-weight: 800; color: var(--ns-blue); margin: 0; }
+        .ns-price span { font-size: 14px; font-weight: 500; color: #999; }
+        .ns-sub-title { font-size: 13px; color: #666; margin-top: 5px; }
+
+        .ns-card-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ns-features {
+            list-style: none; padding: 0; margin: 0;
+        }
+        .ns-features li {
+            margin-bottom: 12px; font-size: 13.5px; color: var(--ns-text);
+            display: flex; align-items: flex-start; gap: 10px;
+            line-height: 1.5;
+        }
+        .ns-features li i {
+            color: var(--ns-yellow); margin-top: 3px; font-size: 14px; flex-shrink: 0;
+        }
+
+        /* Bold/Strong text in list */
+        .ns-strong { font-weight: 600; color: var(--ns-dark); }
+
+        .ns-card-footer {
+            padding: 0 30px 40px;
+            background: #fff;
+        }
+
+        /* Buttons */
+        .ns-btn {
+            width: 100%; padding: 14px; border-radius: 10px; font-weight: 600;
+            border: none; cursor: pointer; transition: 0.3s; text-decoration: none;
+            display: inline-block; text-align: center; font-size: 16px;
+        }
+        
+        .ns-btn-blue {
+            background: var(--ns-blue); color: #fff;
+            box-shadow: 0 8px 20px rgba(70, 135, 237, 0.25);
+        }
+        .ns-btn-blue:hover {
+            background: var(--ns-yellow); transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(70, 135, 237, 0.35);
+        }
+
+        /* --- Modal (Pop-up Form) --- */
+        .ns-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 9999;
+            align-items: center; justify-content: center;
+            backdrop-filter: blur(5px);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .ns-modal.active { display: flex; opacity: 1; }
+
+        .ns-modal-content {
+            background: #fff; padding: 40px; border-radius: 20px;
+            width: 90%; max-width: 480px; position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            transform: translateY(30px); transition: transform 0.3s ease;
+        }
+        .ns-modal.active .ns-modal-content { transform: translateY(0); }
+
+        .ns-close-btn {
+            position: absolute; top: 15px; right: 20px; background: none; border: none;
+            font-size: 28px; cursor: pointer; color: #999; transition: 0.3s;
+        }
+        .ns-close-btn:hover { color: var(--ns-yellow); }
+
+        /* Form Styles */
+        .ns-form-group { margin-bottom: 15px; }
+        .ns-input {
+            width: 100%; padding: 12px 15px; border: 1px solid #ddd;
+            border-radius: 8px; font-size: 14px; background: #fdfdfd;
+            transition: 0.3s;
+        }
+        .ns-input:focus {
+            border-color: var(--ns-blue); outline: none; background: #fff;
+            box-shadow: 0 0 0 4px rgba(70, 135, 237, 0.1);
+        }
+        .ns-form-submit {
+            width: 100%; padding: 14px; background: var(--ns-blue);
+            color: #fff; border: none; border-radius: 8px; font-weight: 600;
+            cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .ns-form-submit:hover { background: var(--ns-yellow); }
+
+        /* --- Responsive --- */
+        @media (max-width: 991px) {
+            .ns-pricing-section { padding: 60px 0; }
+            .ns-pkg-title { font-size: 2rem; }
+            .ns-card.ns-popular { transform: scale(1); border-color: var(--ns-blue); }
+            .ns-card.ns-popular:hover { transform: translateY(-10px); }
+            .ns-col-stretch { margin-bottom: 20px; }
+        }
+    </style>
+
+
+<body>
+    <div id="dynamic-header-container"></div>
+
+
+
+
+
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+        <div class="container">
+
+            <div class="text-content">
+                <h1>PPC (Pay-Per-Click) Advertising</h1>
+                <p class="subtitle">
+                    Pay-Per-Click (PPC) advertising is a potent digital marketing strategy that can rapidly propel your business to the forefront of search engine results.
+                </p>
+
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>›</span>
+                    Pay-Per-Click
+                </div>
+            </div>
+
+            <div class="visual-content">
+                <div class="tech-ring">
+                    <div class="ring-1"></div>
+                    <div class="ring-2"></div>
+                    <div class="ring-3"></div>
+                    <div class="particle p1"></div>
+                    <div class="particle p2"></div>
+                    <div class="particle p3"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<section class="ns-pricing-section">
+        <div class="ns-blob ns-blob-1"></div>
+        <div class="ns-blob ns-blob-2"></div>
+
+        <div class="container ns-container">
+            <h2 class="ns-pkg-title">PPC Packages for <span class="ns-pkg-highlight">Instant ROI</span></h2>
+            <p class="ns-pkg-desc">Maximize your ad spend with our expert Google Ads & PPC management strategies.</p>
+
+            <div class="row ns-row-eq-height justify-content-center">
+                
+                <div class="col-lg-4 col-md-6 ns-col-stretch">
+                    <div class="ns-card">
+                        <div class="ns-card-header">
+                            <h3 class="ns-plan-name">Basic</h3>
+                            <div class="ns-price">15% <span>Fee</span></div>
+                            <div class="ns-sub-title">of Monthly Ad Spend</div>
+                        </div>
+                        <div class="ns-card-body">
+                            <ul class="ns-features">
+                                <li><i class="fas fa-check-circle"></i> Minimum Duration: 3 Months</li>
+                                <li><i class="fas fa-check-circle"></i> Suggested Keywords: 50</li>
+                                <li><i class="fas fa-check-circle"></i> Ad Budget: Below 100,000 / Month</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Initial Estimate Report</strong></li>
+                                <li><i class="fas fa-check-circle"></i> Landing Page Recommendation</li>
+                                <li><i class="fas fa-check-circle"></i> Unlimited Keywords</li>
+                                <li><i class="fas fa-check-circle"></i> Text Ads Creation</li>
+                                <li><i class="fas fa-check-circle"></i> Conversion Tracking</li>
+                                <li><i class="fas fa-check-circle"></i> A/B Testing</li>
+                                <li><i class="fas fa-check-circle"></i> Google Analytics Set-up</li>
+                            </ul>
+                        </div>
+                        <div class="ns-card-footer">
+                            <button class="ns-btn ns-btn-blue" onclick="openNsModal('PPC Basic Plan')">Enquiry Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 ns-col-stretch">
+                    <div class="ns-card ns-popular">
+                        <div class="ns-badge">Recommended</div>
+                        <div class="ns-card-header">
+                            <h3 class="ns-plan-name">Bronze</h3>
+                            <div class="ns-price">12% <span>Fee</span></div>
+                            <div class="ns-sub-title">of Monthly Ad Spend</div>
+                        </div>
+                        <div class="ns-card-body">
+                            <ul class="ns-features">
+                                <li><i class="fas fa-check-circle"></i> Minimum Duration: 3 Months</li>
+                                <li><i class="fas fa-check-circle"></i> <span class="ns-strong">Suggested Keywords: 100</span></li>
+                                <li><i class="fas fa-check-circle"></i> Ad Budget: Above 100,000 / Month</li>
+                                <li><i class="fas fa-check-circle"></i> Initial Estimate Report</li>
+                                <li><i class="fas fa-check-circle"></i> Landing Page Recommendation</li>
+                                <li><i class="fas fa-check-circle"></i> Unlimited Keywords</li>
+                                <li><i class="fas fa-check-circle"></i> Text Ads Creation</li>
+                                <li><i class="fas fa-check-circle"></i> Conversion Tracking</li>
+                                <li><i class="fas fa-check-circle"></i> A/B Testing</li>
+                                <li><i class="fas fa-check-circle"></i> Google Analytics Set-up</li>
+                                <li><i class="fas fa-check-circle"></i> <span class="ns-strong">Campaign Management</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span class="ns-strong">Mobile Ads</span></li>
+                            </ul>
+                        </div>
+                        <div class="ns-card-footer">
+                            <button class="ns-btn ns-btn-blue" onclick="openNsModal('PPC Bronze Plan')">Enquiry Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 ns-col-stretch">
+                    <div class="ns-card">
+                        <div class="ns-card-header">
+                            <h3 class="ns-plan-name">Silver</h3>
+                            <div class="ns-price">10% <span>Fee</span></div>
+                            <div class="ns-sub-title">of Monthly Ad Spend</div>
+                        </div>
+                        <div class="ns-card-body">
+                            <ul class="ns-features">
+                                <li><i class="fas fa-check-circle"></i> Minimum Duration: 3 Months</li>
+                                <li><i class="fas fa-check-circle"></i> <span class="ns-strong">Suggested Keywords: 200</span></li>
+                                <li><i class="fas fa-check-circle"></i> Ad Budget: Above 250,000 / Month</li>
+                                <li><i class="fas fa-check-circle"></i> Initial Estimate Report</li>
+                                <li><i class="fas fa-check-circle"></i> Landing Page Recommendation</li>
+                                <li><i class="fas fa-check-circle"></i> Unlimited Keywords</li>
+                                <li><i class="fas fa-check-circle"></i> Text Ads</li>
+                                <li><i class="fas fa-check-circle"></i> Conversion Tracking</li>
+                                <li><i class="fas fa-check-circle"></i> A/B Testing</li>
+                                <li><i class="fas fa-check-circle"></i> Google Analytics Set-up</li>
+                                <li><i class="fas fa-check-circle"></i> Campaign Management</li>
+                                <li><i class="fas fa-check-circle"></i> Mobile Ads</li>
+                                <li><i class="fas fa-check-circle"></i> <span class="ns-strong">Dynamic Ads</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span class="ns-strong">Landing Page Optimization</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span class="ns-strong">Remarketing</span></li>
+                            </ul>
+                        </div>
+                        <div class="ns-card-footer">
+                            <button class="ns-btn ns-btn-blue" onclick="openNsModal('PPC Silver Plan')">Enquiry Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="ns-modal" id="nsPackageModal">
+        <div class="ns-modal-content">
+            <button class="ns-close-btn" onclick="closeNsModal()">&times;</button>
+            <div class="text-center mb-4">
+                <img src="Image/mascot.png" alt="Logo" style="width: 60px; margin-bottom: 10px;">
+                <h4 style="margin: 0; font-weight: 700; color: var(--ns-dark);">Get Started</h4>
+                <p style="font-size: 14px; color: #777;">Selected Plan: <span id="nsSelectedPlan" style="color: var(--ns-blue); font-weight: 600;">Plan Name</span></p>
+            </div>
+
+            <form id="nsPackageForm">
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                
+                <input type="hidden" name="subject" value="New PPC Package Inquiry">
+                <input type="hidden" id="nsHiddenPlanInput" name="selected_plan">
+                
+                <div class="ns-form-group">
+                    <input type="text" name="name" class="ns-input" placeholder="Full Name" required>
+                </div>
+                <div class="ns-form-group">
+                    <input type="tel" name="phone" class="ns-input" placeholder="Phone Number" required>
+                </div>
+                <div class="ns-form-group">
+                    <input type="email" name="email" class="ns-input" placeholder="Email Address" required>
+                </div>
+                <div class="ns-form-group">
+                    <input type="text" name="website" class="ns-input" placeholder="Website URL (Optional)">
+                </div>
+                
+                <button type="submit" class="ns-form-submit">Request Call Back</button>
+                <div id="nsFormResult" style="margin-top: 10px; font-size: 14px; text-align: center;"></div>
+            </form>
+        </div>
+    </div>
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+    <script>
+        const nsModal = document.getElementById('nsPackageModal');
+        const nsPlanLabel = document.getElementById('nsSelectedPlan');
+        const nsHiddenInput = document.getElementById('nsHiddenPlanInput');
+        const resultMsg = document.getElementById('nsFormResult');
+
+        // Function to Open Modal
+        function openNsModal(planName) {
+            nsPlanLabel.innerText = planName;
+            nsHiddenInput.value = planName;
+            nsModal.classList.add('active');
+            resultMsg.innerHTML = "";
+        }
+
+        // Function to Close Modal
+        function closeNsModal() {
+            nsModal.classList.remove('active');
+        }
+
+        // Close on clicking outside
+        window.addEventListener('click', function (e) {
+            if (e.target == nsModal) {
+                closeNsModal();
+            }
+        });
+
+        // Handle Form Submit with API
+        document.getElementById('nsPackageForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const form = this;
+            const btn = form.querySelector('.ns-form-submit');
+            const originalText = btn.innerHTML;
+            const formData = new FormData(form);
+
+            btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+                .then(async (response) => {
+                    if (response.status == 200) {
+                        btn.innerHTML = 'Sent Successfully! <i class="fas fa-check"></i>';
+                        btn.style.backgroundColor = '#28a745';
+                        resultMsg.innerHTML = "<span style='color:green'>Thank you! We will contact you shortly.</span>";
+                        form.reset();
+                        setTimeout(() => {
+                            closeNsModal();
+                            btn.innerHTML = originalText;
+                            btn.style.backgroundColor = '';
+                            btn.style.opacity = '1';
+                            btn.disabled = false;
+                            resultMsg.innerHTML = "";
+                        }, 3000);
+                    } else {
+                        resultMsg.innerHTML = "<span style='color:red'>Something went wrong. Please try again.</span>";
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+                    resultMsg.innerHTML = "<span style='color:red'>Network error! Check your connection.</span>";
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                });
+        });
+    </script>
+
+</body>
+
+</html>

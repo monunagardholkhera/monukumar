@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div id="dynamic-header-container"></div>
+
+
+
+
+
+
+<section class="about-banner" style="background-image: url('Image/hero1.png');">
+        <div class="container">
+            <div class="text-content">
+                <h1>Contact Us</h1>
+                <p class="subtitle">We'd love to hear from you. Let's start a project together.</p>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> <span>›</span> Contact
+                </div>
+            </div>
+            <div class="visual-content">
+                <div class="tech-ring">
+                    <div class="ring-1"></div>
+                    <div class="ring-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section-animated">
+        
+        <canvas id="contactCanvas"></canvas>
+
+        <div class="container position-relative z-2">
+            <div class="row g-5 align-items-center">
+                
+                <div class="col-lg-5">
+                    <div class="section-header mb-4">
+                        <span class="badge-custom">Get In Touch</span>
+                        <h2 class="fw-bold mt-2">Let's Build Your <br><span class="text-primary">Dream Project</span></h2>
+                        <p class="text-muted">Reach out to us via phone, email, or visit our headquarters.</p>
+                    </div>
+
+                    <div class="contact-card-glass">
+                        <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h5>Visit Us</h5>
+                            <p>C6, First Floor, Shop-17 Complex, Green Park, Jagatpura - Jaipur-302017</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card-glass">
+                        <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h5>Call Us</h5>
+                            <p>+918094063118 </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card-glass">
+                        <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h5>Email Us</h5>
+                            <p>info@nainsoftech.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="glass-form-wrapper">
+                        
+                        <div class="contact-mascot">
+                            <img src="Image/hero4.png" alt="Mascot" class="mascot-float">
+                        </div>
+
+                        <h3 class="fw-bold mb-4">Send Message 🚀</h3>
+                        
+                        <form id="contactFormJS">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" id="cName" class="glass-input" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" id="cPhone" class="glass-input" placeholder="Phone Number" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="email" id="cEmail" class="glass-input" placeholder="Email Address" required>
+                                </div>
+                                <div class="col-12">
+                                    <select id="cService" class="glass-input">
+                                        <option value="General Inquiry">Select Service</option>
+                                        <option value="Web Development">Web Development</option>
+                                        <option value="App Development">App Development</option>
+                                        <option value="Digital Marketing">Digital Marketing</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea id="cMessage" class="glass-input" rows="4" placeholder="How can we help you?"></textarea>
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn submit-button w-100 py-3 fw-bold">
+                                        Send to WhatsApp <i class="fab fa-whatsapp ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.418752494056!2d75.75!3d26.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db5!2sJaipur!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" 
+            width="100%" height="400" style="border:0; " allowfullscreen="" loading="lazy">
+        </iframe>
+    </section>
+
+
+
+<div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>\
+    <script src="js/header.js"></script>
+</body>
+<script>
+    /* =========================================
+   CONTACT PAGE ANIMATION (CANVAS PARTICLES)
+   ========================================= */
+
+const contactCanvas = document.getElementById('contactCanvas');
+
+if (contactCanvas) {
+    const ctx = contactCanvas.getContext('2d');
+    
+    let particlesArray;
+    
+    // Set Size
+    contactCanvas.width = window.innerWidth;
+    contactCanvas.height = window.innerHeight;
+
+    // Mouse Interaction
+    let mouse = { x: null, y: null, radius: 100 }
+    
+    window.addEventListener('mousemove', function(event) {
+        mouse.x = event.x;
+        mouse.y = event.y; // Adjust offset if needed based on section position
+    });
+
+    // Create Particle Class
+    class Particle {
+        constructor(x, y, dx, dy, size, color) {
+            this.x = x;
+            this.y = y;
+            this.dx = dx;
+            this.dy = dy;
+            this.size = size;
+            this.color = color;
+        }
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+            // Light Blue Fill
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+
+        update() {
+            // Boundary Check
+            if (this.x > contactCanvas.width || this.x < 0) this.dx = -this.dx;
+            if (this.y > contactCanvas.height || this.y < 0) this.dy = -this.dy;
+
+            // Move
+            this.x += this.dx;
+            this.y += this.dy;
+
+            // Mouse Interaction (Push away effect)
+            // Note: Since canvas is absolute in section, mouse coordinates need to align
+            // Simple animation for background ambiance
+            
+            this.draw();
+        }
+    }
+
+    function initParticles() {
+        particlesArray = [];
+        let numberOfParticles = (contactCanvas.height * contactCanvas.width) / 10000; // Density
+        
+        for (let i = 0; i < numberOfParticles; i++) {
+            let size = (Math.random() * 3) + 1;
+            let x = (Math.random() * contactCanvas.width);
+            let y = (Math.random() * contactCanvas.height);
+            let dx = (Math.random() * 1) - 0.5; // Slow Speed
+            let dy = (Math.random() * 1) - 0.5;
+            let color = 'rgba(70, 135, 237, 0.2)'; // Brand Blue (Transparent)
+            
+            particlesArray.push(new Particle(x, y, dx, dy, size, color));
+        }
+    }
+
+    function animateParticles() {
+        requestAnimationFrame(animateParticles);
+        ctx.clearRect(0, 0, contactCanvas.width, contactCanvas.height);
+        
+        for (let i = 0; i < particlesArray.length; i++) {
+            particlesArray[i].update();
+        }
+        
+        // Connect Lines
+        connectParticles();
+    }
+
+    function connectParticles() {
+        for (let a = 0; a < particlesArray.length; a++) {
+            for (let b = a; b < particlesArray.length; b++) {
+                let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                               ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                
+                if (distance < (contactCanvas.width/7) * (contactCanvas.height/7)) {
+                    let opacityValue = 1 - (distance / 20000);
+                    ctx.strokeStyle = 'rgba(70, 135, 237,' + opacityValue + ')';
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                    ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    // Handle Resize
+    window.addEventListener('resize', function(){
+        contactCanvas.width = window.innerWidth;
+        contactCanvas.height = window.innerHeight;
+        initParticles();
+    });
+
+    initParticles();
+    animateParticles();
+}
+
+// --- WHATSAPP SUBMIT LOGIC ---
+const contactFormJS = document.getElementById('contactFormJS');
+if(contactFormJS) {
+    contactFormJS.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value;
+        const phone = document.getElementById('cPhone').value;
+        const email = document.getElementById('cEmail').value;
+        const service = document.getElementById('cService').value;
+        const msg = document.getElementById('cMessage').value;
+
+        const text = `*New Contact Inquiry*%0aName: ${name}%0aPhone: ${phone}%0aService: ${service}%0aMsg: ${msg}`;
+        window.open(`https://wa.me/918094063118 ?text=${text}`, '_blank');
+    });
+}
+</script>
+</html>

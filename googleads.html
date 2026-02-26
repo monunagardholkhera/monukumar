@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+   
+    
+
+        /* Fade Up Animation Class */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Visible State (Triggered by JS) */
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- GOOGLE ADS PREMIUM BACKGROUND --- */
+        .premium-body {
+            background: linear-gradient(-45deg, #ffffff, #f0f8ff, #eef2ff, #fdfdfd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- HERO SECTION --- */
+        .gads-hero {
+            position: relative;
+            padding: 140px 0 100px;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Floating Blobs */
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; z-index: -1;
+            animation: blobFloat 10s infinite alternate ease-in-out;
+        }
+        .blob-blue { width: 500px; height: 500px; background: rgba(70, 135, 237, 0.15); top: -100px; right: -100px; }
+        .blob-yellow { width: 400px; height: 400px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -100px; animation-delay: -5s; }
+
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, 40px) scale(1.1); }
+        }
+
+        /* Text Styles */
+        .hero-title { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; color: #1a1a1a; }
+        .text-gradient { background: linear-gradient(to right, #4285F4, #34A853); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-desc { font-size: 1.1rem; color: #555; margin-bottom: 30px; max-width: 500px; font-weight: 500; }
+        
+        .badge-premium { background: rgba(66, 133, 244, 0.1); color: #4285F4; padding: 8px 15px; border-radius: 30px; font-size: 14px; font-weight: 600; display: inline-block; margin-bottom: 20px; }
+
+        /* Buttons */
+        .btn-primary-glow {
+            background: #4285F4; border: none; color: #fff; padding: 14px 35px; font-weight: 700;
+            border-radius: 50px; box-shadow: 0 10px 25px rgba(66, 133, 244, 0.3); transition: 0.3s;
+        }
+        .btn-primary-glow:hover { transform: translateY(-3px); background: #3367d6; box-shadow: 0 15px 35px rgba(66, 133, 244, 0.4); color: #fff; }
+
+        .btn-outline-dark-custom {
+            border: 2px solid #ddd; color: #333; padding: 12px 25px; font-weight: 600;
+            border-radius: 50px; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-outline-dark-custom:hover { background: #333; color: #fff; border-color: #333; }
+
+        /* Metrics */
+        .hero-metrics { display: flex; gap: 40px; border-top: 1px solid #eee; padding-top: 25px; margin-top: 30px; }
+        .metric-item h4 { font-size: 28px; font-weight: 900; color: #4285F4; margin: 0; }
+        .metric-item p { font-size: 13px; color: #666; margin: 0; font-weight: 600; text-transform: uppercase; }
+
+        /* Visuals */
+        .gads-visual { position: relative; height: 450px; display: flex; align-items: center; justify-content: center; }
+        .main-img { width: 85%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15)); }
+        .floating-anim { animation: floatUpDown 4s ease-in-out infinite; }
+
+        .float-card {
+            position: absolute; background: #fff; padding: 10px 18px; border-radius: 12px; border: 1px solid #f0f0f0;
+            color: #333; font-weight: 700; display: flex; align-items: center; gap: 10px; z-index: 3;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08); font-size: 14px;
+        }
+        .card-1 { top: 15%; left: 0; animation: floatUpDown 5s infinite 0.5s; }
+        .card-2 { bottom: 15%; right: 0; animation: floatUpDown 4s infinite 1s; }
+        .card-3 { top: 10%; right: 5%; animation: floatUpDown 6s infinite; }
+
+        @keyframes floatUpDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* --- SECTIONS --- */
+        .section-padding { padding: 80px 0; }
+        
+        /* Service Cards */
+        .service-card-premium {
+            background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: 0.3s; border: 1px solid #f0f0f0; height: 100%;
+        }
+        .service-card-premium:hover { transform: translateY(-10px); border-color: #4285F4; }
+        
+        .icon-circle { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; color: #fff; }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #3066be); }
+        .bg-red { background: linear-gradient(135deg, #dc3545, #b02a37); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+
+        /* Strategy Section */
+        .strategy-section { padding: 80px 0; background: #fff; }
+        .step-box { display: flex; gap: 20px; margin-bottom: 30px; }
+        .step-num { font-size: 40px; font-weight: 900; color: rgba(66, 133, 244, 0.15); line-height: 1; min-width: 60px; }
+
+        /* Comparison Table */
+        .comparison-section { background: #f9fbfd; }
+        .comparison-table-wrapper { background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05); overflow: hidden; padding: 20px; }
+        .comparison-table th { padding: 20px; font-size: 18px; }
+        .comparison-table td { padding: 15px 20px; font-size: 15px; vertical-align: middle; border-bottom: 1px solid #f0f0f0; }
+        .bg-light-red { background: #fff5f5; color: #dc3545; border-radius: 10px 10px 0 0; }
+        .bg-light-blue { background: #f0f7ff; color: #4285F4; border-radius: 10px 10px 0 0; }
+        .highlight-col { background: #f8fbff; border-left: 1px solid #eef2f6; border-right: 1px solid #eef2f6; }
+
+        /* Industries */
+        .industry-card { background: #fff; border: 1px solid #eee; padding: 20px 10px; border-radius: 15px; text-align: center; transition: 0.3s; height: 100%; }
+        .industry-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); border-color: #4285F4; }
+        .industry-card i { font-size: 28px; margin-bottom: 10px; display: block; }
+
+        /* FAQ */
+        .premium-accordion { border: none; margin-bottom: 15px; background: transparent; }
+        .premium-accordion .accordion-button { background: #fff; border-radius: 15px !important; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03); border: 1px solid #f0f0f0; padding: 20px; font-size: 16px; color: #333; }
+        .premium-accordion .accordion-button:not(.collapsed) { background: #f0f7ff; color: #4285F4; box-shadow: 0 5px 15px rgba(66, 133, 244, 0.1); }
+        .premium-accordion .accordion-body { background: #fff; border-radius: 0 0 15px 15px; padding: 20px; color: #555; border: 1px solid #f0f0f0; border-top: none; }
+
+        /* Magic Modal (Hidden by default) */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 15px; position: relative; max-width: 500px; width: 90%; }
+        .magic-close { position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 20px; cursor: pointer; }
+        .gudda-wrapper { text-align: center; margin-bottom: 20px; }
+        .gudda-img { width: 80px; }
+        .magic-input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn-magic-submit { width: 100%; padding: 10px; background: #4285F4; color: #fff; border: none; border-radius: 5px; font-weight: bold; }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 991px) {
+            .gads-hero { padding-top: 100px; text-align: center; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-desc { margin: 0 auto 30px auto; }
+            .hero-metrics { justify-content: center; flex-wrap: wrap; gap: 20px; }
+            .hero-btns { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+            .btn-outline-dark-custom, .btn-primary-glow { margin-left: 0 !important; width: 80%; }
+            
+            .gads-visual { height: 320px; margin-bottom: 40px; }
+            .main-img { width: 65%; }
+            .float-card { padding: 8px 12px; font-size: 11px; }
+
+            .section-padding { padding: 50px 0; }
+            .comparison-table-wrapper { overflow-x: auto; }
+            .comparison-table { min-width: 600px; }
+        }
+    </style>
+</style>
+<body>
+<div id="dynamic-header-container"></div>
+
+
+
+
+
+<section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>Smart Google Ads</h1>
+            <p class="subtitle">
+                Stop waiting for organic traffic.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="#">Home</a> 
+                <span>›</span> 
+                Google Ads
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="gads-hero">
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-yellow"></div>
+
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0">
+                <div class="gads-visual fade-up">
+                    <img src="Image/Services/Google-ads-1.png" alt="Growth" class="main-img floating-anim">
+                    
+                    <div class="float-card card-1">
+                        <i class="fas fa-search text-primary"></i> <span>#1 Ranking</span>
+                    </div>
+                    <div class="float-card card-2">
+                        <i class="fab fa-youtube text-danger"></i> <span>Video Ads</span>
+                    </div>
+                    <div class="float-card card-3">
+                        <i class="fas fa-bullseye text-success"></i> <span>Targeted Leads</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 order-2 order-lg-1 fade-up">
+                
+                <span class="badge-premium">
+                    <i class="fab fa-google me-2"></i> Certified Google Partner
+                </span>
+
+                <h1 class="hero-title">
+                    Drive Instant Sales with <br>
+                    <span class="text-gradient">Smart Google Ads</span>
+                </h1>
+                
+                <p class="hero-desc">
+                    Stop waiting for organic traffic. We build high-ROI PPC campaigns that put your business in front of ready-to-buy customers instantly.
+                </p>
+                
+                <div class="hero-btns">
+                    <a href="contact.html" class="btn btn-primary-glow text-decoration-none" onclick="openBagModal('Google Ads Campaign')">
+                        Launch Campaign <i class="fas fa-rocket ms-2"></i>
+                    </a>
+                    
+                    <a href="#services" class="btn btn-outline-dark-custom ms-3 text-decoration-none">
+                        How It Works?
+                    </a>
+                </div>
+                
+                <div class="hero-metrics">
+                    <div class="metric-item"><h4>10X</h4><p>ROI Growth</p></div>
+                    <div class="metric-item"><h4>1K+</h4><p>Projects</p></div>
+                    <div class="metric-item"><h4>₹10Lac+</h4><p>Ad Spend</p></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="gads-services section-padding" id="services">
+    <div class="container">
+        <div class="text-center mb-5 fade-up">
+            <h2 class="section-heading fw-bold">Our <span class="text-primary">Google Ads</span> Expertise</h2>
+            <p class="section-sub text-muted">We cover every aspect of Paid Marketing.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card-premium fade-up">
+                    <div class="icon-circle bg-blue"><i class="fas fa-search"></i></div>
+                    <h3>Search Ads (PPC)</h3>
+                    <p>Be visible when customers search for your services. We target high-intent keywords.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card-premium fade-up">
+                    <div class="icon-circle bg-red"><i class="fab fa-youtube"></i></div>
+                    <h3>YouTube Ads</h3>
+                    <p>Engage users with video content. Ideal for brand awareness and storytelling.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card-premium fade-up">
+                    <div class="icon-circle bg-yellow"><i class="fas fa-shopping-bag"></i></div>
+                    <h3>Shopping Ads</h3>
+                    <p>Showcase your products directly on Google. Perfect for E-Commerce brands.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="strategy-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0 text-center fade-up">
+                <img src="Image/Services/Google-ads-2.jpg" class="img-fluid floating-anim strategy-img" style="border-radius: 20px;" alt="Strategy">
+            </div>
+            
+            <div class="col-lg-6 fade-up">
+                <h2 class="fw-bold mb-4">How We <span class="text-primary">Maximize</span> Your Budget?</h2>
+                
+                <div class="step-box">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <h5>Keyword Research</h5>
+                        <p>We find low-competition keywords that your competitors missed.</p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <h5>Ad Copywriting</h5>
+                        <p>We write compelling ads that force users to click and buy.</p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <h5>Conversion Optimization</h5>
+                        <p>We optimize Landing Pages to ensure clicks turn into sales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="comparison-section section-padding">
+    <div class="container">
+        <div class="text-center mb-5 fade-up">
+            <h2 class="section-heading fw-bold">Why Choose <span class="text-primary">Nain Softech?</span></h2>
+            <p class="section-sub text-muted">We don't just run ads; we build profitable campaigns.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="comparison-table-wrapper fade-up">
+                    <table class="table table-borderless comparison-table">
+                        <thead>
+                            <tr>
+                                <th class="text-start feature-col">Features</th>
+                                <th class="text-center bg-light-red">Other Agencies</th>
+                                <th class="text-center bg-light-blue highlight-col">Nain Softech</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Setup Fee</strong></td>
+                                <td class="text-center text-danger">High Charges</td>
+                                <td class="text-center text-primary fw-bold highlight-col">Zero / Minimal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Transparency</strong></td>
+                                <td class="text-center text-danger">Hidden Costs</td>
+                                <td class="text-center text-primary fw-bold highlight-col">100% Transparent</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reporting</strong></td>
+                                <td class="text-center text-danger">Monthly Only</td>
+                                <td class="text-center text-primary fw-bold highlight-col">Weekly + Live Dashboard</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Conversion Focus</strong></td>
+                                <td class="text-center text-danger">Focus on Clicks</td>
+                                <td class="text-center text-primary fw-bold highlight-col">Focus on ROI & Sales</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Support</strong></td>
+                                <td class="text-center text-danger">Email Only</td>
+                                <td class="text-center text-primary fw-bold highlight-col">WhatsApp + Call Support</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="industries-section section-padding bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0 fade-up">
+                <span class="badge-premium text-dark border">Who We Help</span>
+                <h2 class="fw-bold mb-3">Industries We <span class="text-gradient">Dominate</span></h2>
+                <p class="text-muted mb-4">
+                    Whether you are a local clinic or a global e-commerce brand, our Google Ads strategies are tailored for your specific niche.
+                </p>
+                <a href="portfolio.html" class="btn btn-outline-dark-custom text-decoration-none" onclick="openBagModal('Industry Inquiry')">
+                    Check My Projects
+                </a>
+            </div>
+            
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-6 col-md-4"><div class="industry-card fade-up"><i class="fas fa-building text-primary"></i><h6>Real Estate</h6></div></div>
+                    <div class="col-6 col-md-4"><div class="industry-card fade-up"><i class="fas fa-heartbeat text-danger"></i><h6>Healthcare</h6></div></div>
+                    <div class="col-6 col-md-4"><div class="industry-card fade-up"><i class="fas fa-shopping-cart text-warning"></i><h6>E-Commerce</h6></div></div>
+                    <div class="col-6 col-md-4"><div class="industry-card fade-up"><i class="fas fa-graduation-cap text-success"></i><h6>Education</h6></div></div>
+                    <div class="col-6 col-md-4"><div class="industry-card fade-up"><i class="fas fa-plane text-info"></i><h6>Travel</h6></div></div>
+                    <div class="col-6 col-md-4"><div class="industry-card fade-up"><i class="fas fa-chart-pie text-secondary"></i><h6>Finance</h6></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section section-padding">
+    <div class="container">
+        <div class="text-center mb-5 fade-up">
+            <h2 class="section-heading fw-bold">Frequently Asked <span class="text-primary">Questions</span></h2>
+            <p class="section-sub text-muted">Everything you need to know about Google Ads.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 fade-up">
+                <div class="accordion" id="faqAccordion">
+                    
+                    <div class="accordion-item premium-accordion">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                <strong>How much budget do I need to start?</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can start with as low as <strong>₹500/day</strong>. However, for good results in competitive industries, we recommend a minimum monthly budget of ₹15,000 - ₹20,000.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item premium-accordion">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                <strong>How soon will I get leads/sales?</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Unlike SEO which takes months, Google Ads brings results <strong>instantly</strong>. You can expect calls and leads within 24-48 hours of launching the campaign.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item premium-accordion">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                <strong>Do you guarantee results?</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                While no agency can guarantee exact numbers, we guarantee <strong>High-Quality Traffic</strong> and optimization to lower your Cost Per Lead (CPL).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item premium-accordion">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                <strong>Will I get access to my ad account?</strong>
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, absolutely! We believe in 100% transparency. You will have full admin access.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="magicModal" class="magic-overlay">
+    <div class="magic-container">
+        <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+        <div class="gudda-wrapper" id="guddaBox">
+            <img src="Image/mascot.png" alt="Gudda" class="gudda-img">
+        </div>
+        <div class="magic-form-box" id="bagForm">
+            <div class="form-header">
+                <h4>🚀 Start: <span id="magicJobTitle" class="highlight-job">Google Ads</span></h4>
+                <p class="small text-muted">We will analyze your business for free.</p>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-3">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" id="magicName" class="magic-input" placeholder="Name" required></div>
+                    <div class="col-md-6"><input type="tel" id="magicPhone" class="magic-input" placeholder="Phone" required></div>
+                    <div class="col-12"><input type="email" id="magicEmail" class="magic-input" placeholder="Email" required></div>
+                    <div class="col-12"><input type="text" id="magicWebsite" class="magic-input" placeholder="Website URL (Optional)"></div>
+                    <div class="col-12"><button type="submit" class="btn-magic-submit">Send Inquiry <i class="fas fa-paper-plane ms-2"></i></button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+    <script>
+    // --- SCROLL FADE ANIMATION ---
+    document.addEventListener("DOMContentLoaded", function () {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 // 10% element dikhne par animation start
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Ek baar animate ho gaya to dubara nahi
+                }
+            });
+        }, observerOptions);
+
+        const fadeElements = document.querySelectorAll('.fade-up');
+        fadeElements.forEach(el => observer.observe(el));
+    });
+
+    // --- MAGIC MODAL LOGIC ---
+    function openBagModal(title) {
+        document.getElementById('magicJobTitle').innerText = title;
+        document.getElementById('magicPosition').value = title;
+        document.getElementById('magicModal').classList.add('active');
+    }
+
+    function closeMagicModal() {
+        document.getElementById('magicModal').classList.remove('active');
+    }
+</script>
+</body>
+
+</html>

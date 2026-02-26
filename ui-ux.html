@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           UI/UX PAGE STYLES
+           ========================================= */
+        :root {
+            --ui-primary: #4687ed;   /* Brand Blue */
+            --ui-secondary: #ffc107; /* Brand Yellow */
+            --ui-dark: #333333;
+            --ui-text: #555555;
+            --ui-bg-light: #f9faff;
+        }
+
+
+        /* --- 1. ANIMATIONS --- */
+        .ui-anim-up, .ui-card, .process-step, .tool-box {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .ui-anim-up.active { opacity: 1; transform: translateY(0); }
+
+        .ui-anim-zoom {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .ui-anim-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* Floating Animation */
+        @keyframes uiFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .ui-floating { animation: uiFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO SECTION --- */
+        .ui-hero {
+            position: relative; padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            overflow: hidden;
+        }
+
+        /* Background Shapes */
+        .ui-blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; }
+        .blob-1 { width: 450px; height: 450px; background: rgba(70, 135, 237, 0.15); top: -80px; right: -80px; }
+        .blob-2 { width: 300px; height: 300px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -50px; }
+
+        .ui-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--ui-primary);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .ui-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--ui-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .ui-highlight {
+            background: linear-gradient(to right, var(--ui-primary), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .ui-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-ui-blue {
+            background: var(--ui-primary); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-ui-blue:hover { transform: translateY(-3px); background: #357abd; color: #fff; }
+
+        .btn-ui-outline {
+            border: 2px solid #ddd; color: var(--ui-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-ui-outline:hover { border-color: var(--ui-secondary); background: #fff; color: #333; }
+
+        /* Visuals */
+        .ui-visual { position: relative; height: 450px; display: flex; align-items: center; justify-content: center; }
+        .ui-main-img { width: 90%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
+        
+        .ui-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px; border: 1px solid #f0f0f0;
+        }
+        .card-figma { top: 15%; left: -5%; animation: uiFloat 5s infinite; color: #F24E1E; }
+        .card-adobe { bottom: 15%; right: -5%; animation: uiFloat 6s infinite reverse; color: #FF0000; }
+
+        /* --- 3. SERVICES SECTION --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-ui { background: var(--ui-bg-light); }
+
+        .ui-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .ui-card:hover {
+            transform: translateY(-10px); border-color: var(--ui-primary);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .ui-icon {
+            width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; color: #fff;
+        }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+        .bg-purple { background: linear-gradient(135deg, #6f42c1, #59359a); }
+
+        /* --- 4. PROCESS & TOOLS --- */
+        .process-step {
+            background: #fff; padding: 25px; border-radius: 15px; border: 1px solid #f0f0f0;
+            text-align: center; transition: 0.3s; height: 100%; position: relative;
+        }
+        .process-step:hover { border-color: var(--ui-secondary); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .p-num { font-size: 40px; font-weight: 900; opacity: 0.1; color: var(--ui-primary); margin-bottom: 10px; }
+
+        .tool-box {
+            background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee;
+            text-align: center; transition: 0.3s; margin-bottom: 20px;
+        }
+        .tool-box:hover { transform: scale(1.05); border-color: var(--ui-primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* --- 5. STATS --- */
+        .stat-box { text-align: center; padding: 20px; }
+        .stat-box h3 { font-size: 40px; font-weight: 800; color: var(--ui-primary); margin-bottom: 5px; }
+        .stat-box span { color: var(--ui-secondary); }
+
+        /* --- 6. CTA & FAQ --- */
+        .ui-cta {
+            background: linear-gradient(135deg, var(--ui-primary), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--ui-primary); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* --- 7. MODAL --- */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--ui-primary); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- 8. MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .ui-hero { padding-top: 100px; text-align: center; }
+            .ui-title { font-size: 2.5rem; }
+            .ui-desc { margin: 0 auto 30px auto; }
+            .ui-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-ui-blue, .btn-ui-outline { width: 80%; margin: 0 !important; }
+            
+            .ui-visual { height: 350px; margin-bottom: 40px; }
+            .ui-main-img { width: 70%; }
+            .ui-float-card { padding: 10px; font-size: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="dynamic-header-container"></div>
+    
+<section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>UI/UX Design</h1>
+            <p class="subtitle">
+                Designing experiences that convert and retain.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                Design
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+>
+
+    <section class="ui-hero">
+        <div class="ui-blob blob-1"></div>
+        <div class="ui-blob blob-2"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="ui-visual ui-anim-zoom">
+                        <img src="Image/Services/ui-ux.png" alt="UI UX Design" class="ui-main-img ui-floating">
+                        <div class="ui-float-card card-figma"><i class="fab fa-figma"></i> Prototyping</div>
+                        <div class="ui-float-card card-adobe"><i class="fas fa-layer-group"></i> User Flow</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="ui-anim-up">
+                        <span class="ui-badge"><i class="fas fa-paint-brush"></i> Creative Agency</span>
+                        <h1 class="ui-title">Designing <br><span class="ui-highlight">Digital Experiences</span></h1>
+                        <p class="ui-desc">
+                            We don't just design screens; we craft intuitive user journeys. From wireframes to pixel-perfect interfaces, we create designs that users love and businesses need.
+                        </p>
+                        
+                        <div class="ui-btn-group">
+                            <a href="contact.html" class="btn-ui-blue" onclick="openBagModal('UI/UX Design')">Start Project <i class="fas fa-arrow-right ms-2"></i></a>
+                            <a href="#services" class="btn-ui-outline ms-3">View Portfolio</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-box ui-anim-up">
+                        <h3>200%</h3>
+                        <p>User Retention</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box ui-anim-up">
+                        <h3>3x</h3>
+                        <p>Conversion Rate</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box ui-anim-up">
+                        <h3>50+</h3>
+                        <p>Products Launched</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-ui" id="services">
+        <div class="container">
+            <div class="text-center mb-5 ui-anim-up">
+                <h2 class="fw-bold" style="color:var(--ui-dark)">Our Design <span class="ui-highlight">Services</span></h2>
+                <p class="text-muted">Aesthetic, Functional, and Human-Centric.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="ui-card ui-anim-up">
+                        <div class="ui-icon bg-blue"><i class="fas fa-mobile-alt"></i></div>
+                        <h4>Mobile App Design</h4>
+                        <p>Creating seamless and engaging interfaces for iOS and Android applications.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ui-card ui-anim-up">
+                        <div class="ui-icon bg-yellow"><i class="fas fa-laptop"></i></div>
+                        <h4>Website UI/UX</h4>
+                        <p>Modern, responsive, and accessible web designs that tell your brand story.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ui-card ui-anim-up">
+                        <div class="ui-icon bg-purple"><i class="fas fa-columns"></i></div>
+                        <h4>Dashboard / SaaS</h4>
+                        <p>Simplifying complex data into clean, manageable admin panels and dashboards.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ui-card ui-anim-up">
+                        <div class="ui-icon bg-yellow"><i class="fas fa-pencil-ruler"></i></div>
+                        <h4>Wireframing</h4>
+                        <p>Blueprinting the structure and flow of your application before visual design.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ui-card ui-anim-up">
+                        <div class="ui-icon bg-purple"><i class="fas fa-mouse-pointer"></i></div>
+                        <h4>Prototyping</h4>
+                        <p>Interactive high-fidelity prototypes to test user flows and interactions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="ui-card ui-anim-up">
+                        <div class="ui-icon bg-blue"><i class="fas fa-search-plus"></i></div>
+                        <h4>UX Audit</h4>
+                        <p>Analyzing your existing product to identify usability issues and improve conversion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 ui-anim-up">
+                <h2 class="fw-bold">Design <span style="color:var(--ui-primary)">Thinking</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6"><div class="process-step ui-anim-up"><h1 class="p-num">01</h1><h5>Research</h5><p class="small text-muted">Understanding users.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step ui-anim-up"><h1 class="p-num">02</h1><h5>Wireframe</h5><p class="small text-muted">Structure & Flow.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step ui-anim-up"><h1 class="p-num">03</h1><h5>Design</h5><p class="small text-muted">Visual Identity.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step ui-anim-up"><h1 class="p-num">04</h1><h5>Test</h5><p class="small text-muted">Usability Testing.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-ui">
+        <div class="container">
+            <div class="text-center mb-5 ui-anim-up">
+                <h2 class="fw-bold">Tools We <span style="color:var(--ui-secondary)">Use</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-6 col-md-2"><div class="tool-box ui-anim-up"><i class="fab fa-figma fa-2x text-danger"></i><p class="small mt-2 mb-0">Figma</p></div></div>
+                <div class="col-6 col-md-2"><div class="tool-box ui-anim-up"><i class="fab fa-sketch fa-2x text-warning"></i><p class="small mt-2 mb-0">Sketch</p></div></div>
+                <div class="col-6 col-md-2"><div class="tool-box ui-anim-up"><i class="fas fa-pen-nib fa-2x text-primary"></i><p class="small mt-2 mb-0">Adobe XD</p></div></div>
+                <div class="col-6 col-md-2"><div class="tool-box ui-anim-up"><i class="fas fa-image fa-2x text-info"></i><p class="small mt-2 mb-0">Photoshop</p></div></div>
+                <div class="col-6 col-md-2"><div class="tool-box ui-anim-up"><i class="fas fa-bezier-curve fa-2x text-warning"></i><p class="small mt-2 mb-0">Illustrator</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ui-cta ui-anim-up">
+        <div class="container text-center">
+            <h2>Ready to Transform Your Idea?</h2>
+            <p class="mb-4 opacity-75">Let's build a product that your users will love.</p>
+            <a href="contact.html" class="btn-ui-blue" style="background: #fff; color: var(--ui-primary);" onclick="openBagModal('Design Quote')">Get Free Quote</a>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-3">
+                <img src="Image/mascot.png" alt="Gudda" style="width: 80px;">
+            </div>
+            <div class="form-header text-center mb-3">
+                <h4>🎨 Design: <span id="magicJobTitle">Your Product</span></h4>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-2">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" class="magic-input" placeholder="Name" required></div>
+                    <div class="col-md-6"><input type="tel" class="magic-input" placeholder="Phone" required></div>
+                    <div class="col-12"><input type="email" class="magic-input" placeholder="Email" required></div>
+                    <div class="col-12"><textarea class="magic-input" rows="2" placeholder="Describe your project..."></textarea></div>
+                    <div class="col-12"><button type="submit" class="btn-magic">Start Designing</button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.ui-anim-up, .ui-anim-zoom, .ui-card, .process-step, .stat-box, .tool-box').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

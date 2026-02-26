@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           LARAVEL PAGE SPECIFIC CSS
+           ========================================= */
+        
+        :root {
+            --lv-primary: #4687ed;   /* Brand Blue */
+            --lv-secondary: #ffc107; /* Brand Yellow */
+            --lv-dark: #333333;
+            --lv-text: #555555;
+            --lv-light-bg: #f8fbff;
+        }
+
+        /* --- 1. ANIMATIONS (FIXED) --- */
+        
+        /* Initial State (Hidden) */
+        .lv-anim-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        /* Final State (Visible) */
+        .lv-anim-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Delay for Cards */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+
+        /* Continuous Float Animation */
+        @keyframes lvFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .lv-floating { animation: lvFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO SECTION --- */
+        .lv-hero {
+            position: relative;
+            padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            overflow: hidden;
+        }
+
+        /* Background Blobs */
+        .lv-blob {
+            position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0;
+        }
+        .lv-blob-1 { width: 400px; height: 400px; background: rgba(70, 135, 237, 0.15); top: -50px; right: -50px; }
+        .lv-blob-2 { width: 300px; height: 300px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -50px; }
+
+        .lv-hero-content { position: relative; z-index: 2; }
+
+        .lv-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--lv-primary);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .lv-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--lv-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .lv-title span {
+            background: linear-gradient(to right, var(--lv-primary), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .lv-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-lv-primary {
+            background: var(--lv-primary); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-lv-primary:hover { transform: translateY(-3px); background: #357abd; color: #fff; }
+
+        .btn-lv-outline {
+            border: 2px solid #ddd; color: var(--lv-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-lv-outline:hover { border-color: var(--lv-secondary); background: #fff; color: #333; }
+
+        /* Visuals */
+        .lv-visual-wrap { position: relative; height: 400px; display: flex; align-items: center; justify-content: center; }
+        .lv-main-img { width: 85%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
+        
+        .lv-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px;
+        }
+        .lv-card-1 { top: 20%; left: 0; animation: lvFloat 5s infinite; color: var(--lv-primary); }
+        .lv-card-2 { bottom: 20%; right: 0; animation: lvFloat 6s infinite reverse; color: #f55247; } /* Laravel Red hint */
+
+        /* Metrics */
+        .lv-metrics { display: flex; gap: 40px; margin-top: 40px; border-top: 1px solid #eee; padding-top: 25px; }
+        .lv-metric h4 { font-size: 28px; font-weight: 800; color: var(--lv-primary); margin: 0; }
+        .lv-metric p { font-size: 13px; font-weight: 600; text-transform: uppercase; margin: 0; }
+
+        /* --- 3. SERVICES SECTION --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-lv { background: var(--lv-light-bg); }
+
+        .lv-heading { font-weight: 800; color: var(--lv-dark); margin-bottom: 10px; }
+        .lv-subhead { font-size: 18px; color: var(--lv-text); margin-bottom: 50px; }
+
+        .lv-service-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .lv-service-card:hover {
+            transform: translateY(-10px); border-color: var(--lv-primary);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .lv-icon {
+            width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; color: #fff;
+        }
+        .icon-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .icon-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+
+        .lv-service-card h4 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+        .lv-service-card p { font-size: 14px; line-height: 1.6; color: #666; margin: 0; }
+
+        /* --- 4. COMPARISON TABLE --- */
+        .lv-table-wrap {
+            background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            padding: 20px; overflow: hidden;
+        }
+        .lv-table th { padding: 20px; font-size: 18px; color: var(--lv-dark); }
+        .lv-table td { padding: 18px; vertical-align: middle; border-bottom: 1px solid #f0f0f0; }
+        .hl-cell { background: rgba(70, 135, 237, 0.05); color: var(--lv-primary); font-weight: 700; }
+
+        /* --- 5. TECH STACK & IND --- */
+        .lv-tech-card {
+            background: #fff; padding: 20px; border-radius: 15px; border: 1px solid #f0f0f0;
+            transition: 0.3s; margin-bottom: 20px;
+        }
+        .lv-tech-card:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-color: var(--lv-secondary); }
+        
+        .lv-ind-pill {
+            background: #fff; padding: 15px; border-radius: 50px; text-align: center; border: 1px solid #eee;
+            font-weight: 600; transition: 0.3s;
+        }
+        .lv-ind-pill:hover { border-color: var(--lv-primary); color: var(--lv-primary); transform: translateY(-3px); }
+
+        /* --- 6. CTA & FAQ --- */
+        .lv-cta {
+            background: linear-gradient(135deg, var(--lv-primary), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px; border-radius: 0;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--lv-primary); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* --- 7. MODAL --- */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--lv-primary); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- 8. MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .lv-hero { padding-top: 100px; text-align: center; }
+            .lv-title { font-size: 2.5rem; }
+            .lv-desc { margin: 0 auto 30px auto; }
+            .lv-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-lv-primary, .btn-lv-outline { width: 80%; margin: 0 !important; }
+            
+            .lv-visual-wrap { height: 320px; margin-bottom: 40px; }
+            .lv-main-img { width: 65%; }
+            .lv-metrics { justify-content: center; flex-wrap: wrap; }
+            
+            .lv-table-wrap { overflow-x: auto; }
+            .comparison-table { min-width: 600px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="dynamic-header-container"></div>
+
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>Laravel Solutions</h1>
+            <p class="subtitle">
+                Building enterprise-grade web applications.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                Laravel Solutions
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <section class="lv-hero">
+        <div class="lv-blob lv-blob-1"></div>
+        <div class="lv-blob lv-blob-2"></div>
+
+        <div class="container lv-hero-content">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="lv-visual-wrap lv-anim-up">
+                        <img src="Image/Services/linkd.png" alt="Laravel" class="lv-main-img lv-floating">
+                        <div class="lv-float-card lv-card-1"><i class="fab fa-laravel"></i> Laravel 10</div>
+                        <div class="lv-float-card lv-card-2"><i class="fas fa-shield-alt"></i> Secure</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="lv-anim-up">
+                        <span class="lv-badge"><i class="fas fa-code"></i> Backend Experts</span>
+                        <h1 class="lv-title">Robust & Scalable <br><span>Laravel Apps</span></h1>
+                        <p class="lv-desc">
+                            We engineer sophisticated, secure, and high-performance web applications using the Laravel framework. From SaaS platforms to complex ERPs, we build for growth.
+                        </p>
+                        
+                        <div class="lv-btn-group">
+                            <a href="contact.html" class="btn-lv-primary" onclick="openBagModal('Laravel Experts')">Hire Experts <i class="fas fa-arrow-right ms-2"></i></a>
+                            <a href="#services" class="btn-lv-outline ms-3">Our Services</a>
+                        </div>
+
+                        <div class="lv-metrics">
+                            <div class="lv-metric"><h4>MVC</h4><p>Architecture</p></div>
+                            <div class="lv-metric"><h4>REST</h4><p>API Ready</p></div>
+                            <div class="lv-metric"><h4>100%</h4><p>Secure</p></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="lv-heading lv-anim-up">Laravel <span style="color:var(--lv-primary)">Services</span></h2>
+                <p class="lv-subhead lv-anim-up">Tailored solutions for Startups & Enterprises.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="lv-service-card lv-anim-up">
+                        <div class="lv-icon icon-blue"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Custom Web Apps</h4>
+                        <p>Building feature-rich, custom web apps tailored exactly to your business logic.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="lv-service-card lv-anim-up delay-100">
+                        <div class="lv-icon icon-yellow"><i class="fas fa-server"></i></div>
+                        <h4>API Development</h4>
+                        <p>Developing secure RESTful APIs to connect mobile apps with your web platform.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="lv-service-card lv-anim-up delay-200">
+                        <div class="lv-icon icon-blue"><i class="fas fa-cloud"></i></div>
+                        <h4>SaaS Solutions</h4>
+                        <p>Scalable multi-tenant SaaS platforms that are subscription and cloud-ready.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="lv-service-card lv-anim-up">
+                        <div class="lv-icon icon-yellow"><i class="fas fa-shopping-cart"></i></div>
+                        <h4>E-Commerce</h4>
+                        <p>Robust online stores using Laravel packages like Bagisto or Aimeos.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="lv-service-card lv-anim-up delay-100">
+                        <div class="lv-icon icon-blue"><i class="fas fa-exchange-alt"></i></div>
+                        <h4>Migration</h4>
+                        <p>Upgrading legacy PHP code to modern, secure Laravel architecture safely.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="lv-service-card lv-anim-up delay-200">
+                        <div class="lv-icon icon-yellow"><i class="fas fa-tools"></i></div>
+                        <h4>Maintenance</h4>
+                        <p>Providing dedicated support, bug fixes, and security patches 24/7.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-lv">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 lv-anim-up text-center text-lg-start">
+                    <span class="lv-badge">Technology</span>
+                    <h2 class="lv-heading mb-3">The <span style="color:var(--lv-primary)">Ecosystem</span></h2>
+                    <p class="text-muted">We utilize the modern Laravel ecosystem to deliver powerful applications.</p>
+                    <a href="contact.html" class="btn-lv-primary mt-3" onclick="openBagModal('Tech Query')">Discuss Tech</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fab fa-laravel fa-2x text-danger"></i><p>Laravel</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fab fa-php fa-2x text-primary"></i><p>PHP 8</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fas fa-database fa-2x text-warning"></i><p>MySQL</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fab fa-vuejs fa-2x text-success"></i><p>Vue.js</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fas fa-bolt fa-2x text-warning"></i><p>Livewire</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fab fa-docker fa-2x text-primary"></i><p>Docker</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fab fa-aws fa-2x text-warning"></i><p>AWS</p></div></div>
+                        <div class="col-4 col-md-3 text-center"><div class="lv-tech-card lv-anim-up"><i class="fas fa-code-branch fa-2x text-dark"></i><p>Git</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5 lv-anim-up">
+                <h2 class="lv-heading">Why Choose <span style="color:var(--lv-primary)">Nain Softech?</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 lv-anim-up">
+                    <div class="lv-table-wrap">
+                        <table class="table table-borderless lv-table w-100">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Features</th>
+                                    <th class="text-center text-muted">Core PHP</th>
+                                    <th class="text-center hl-cell">Laravel (By Nain)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Security</strong></td><td class="text-center">Manual</td><td class="text-center hl-cell">Automated</td></tr>
+                                <tr><td><strong>Speed</strong></td><td class="text-center">Slow</td><td class="text-center hl-cell">Optimized (Cache)</td></tr>
+                                <tr><td><strong>Structure</strong></td><td class="text-center">Unorganized</td><td class="text-center hl-cell">MVC Pattern</td></tr>
+                                <tr><td><strong>Support</strong></td><td class="text-center">None</td><td class="text-center hl-cell">Dedicated</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-lv">
+        <div class="container">
+            <div class="text-center mb-5 lv-anim-up">
+                <h2 class="lv-heading">Industries We <span style="color:var(--lv-primary)">Serve</span></h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-building text-primary"></i> Real Estate</div></div>
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-heartbeat text-danger"></i> Healthcare</div></div>
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-shopping-bag text-warning"></i> Retail</div></div>
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-graduation-cap text-success"></i> Education</div></div>
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-plane text-info"></i> Travel</div></div>
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-chart-line text-secondary"></i> Finance</div></div>
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-car text-dark"></i> Automotive</div></div>
+                <div class="col-6 col-md-3"><div class="lv-ind-pill lv-anim-up"><i class="fas fa-film text-primary"></i> Media</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5 lv-anim-up">
+                <h2 class="lv-heading">Expert <span style="color:var(--lv-primary)">Answers</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 lv-anim-up">
+                    <div class="accordion" id="larAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q1"><strong>Is Laravel good for Enterprise?</strong></button></h2>
+                            <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">Yes, Laravel is built for enterprise-grade applications. It handles complex tasks like queues, events, and databases efficiently.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q2"><strong>Development timeline?</strong></button></h2>
+                            <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">Basic apps take 3-4 weeks, while complex SaaS platforms may take 2-4 months. Laravel's tools speed up this process significantly.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lv-cta lv-anim-up">
+        <div class="container text-center">
+            <h2>Let's Build Something Amazing.</h2>
+            <p class="mb-4 opacity-75">Get a secure, scalable, and high-performance Laravel application.</p>
+            <a href="contact.html" class="btn-lv-primary" style="background: #fff; color: var(--lv-primary);" onclick="openBagModal('Laravel Quote')">Request Proposal</a>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-3">
+                <img src="Image/mascot.png" alt="Gudda" style="width: 80px;">
+            </div>
+            <div class="form-header text-center mb-3">
+                <h4>🚀 Build: <span id="magicJobTitle">Laravel App</span></h4>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-2">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" class="magic-input" placeholder="Name" required></div>
+                    <div class="col-md-6"><input type="tel" class="magic-input" placeholder="Phone" required></div>
+                    <div class="col-12"><input type="email" class="magic-input" placeholder="Email" required></div>
+                    <div class="col-12"><textarea class="magic-input" rows="2" placeholder="Project details..."></textarea></div>
+                    <div class="col-12"><button type="submit" class="btn-magic">Submit Request</button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC (Intersection Observer)
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); // Add active class to start animation
+                        observer.unobserve(entry.target); // Stop watching after animated
+                    }
+                });
+            }, observerOptions);
+
+            // Select all elements with the animation class
+            document.querySelectorAll('.lv-anim-up').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

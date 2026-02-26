@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           SMO & PPC PAGE STYLES
+           ========================================= */
+        :root {
+            --mix-primary: #4687ed;   /* Brand Blue */
+            --mix-secondary: #ffc107; /* Brand Yellow */
+            --mix-dark: #333333;
+            --mix-text: #555555;
+            --mix-bg-light: #f4f8fb;
+        }
+
+
+
+        /* --- 1. ANIMATIONS --- */
+        .mix-anim-up, .mix-card, .plat-icon, .stat-box {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .mix-anim-up.active { opacity: 1; transform: translateY(0); }
+
+        .mix-anim-zoom {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .mix-anim-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* Floating Animation */
+        @keyframes mixFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .mix-floating { animation: mixFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO SECTION --- */
+        .mix-hero {
+            position: relative; padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            overflow: hidden;
+        }
+
+        /* Hero Split Background */
+        .mix-hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 60%; height: 200%;
+            background: rgba(70, 135, 237, 0.05); transform: rotate(-15deg); z-index: 0;
+        }
+
+        .mix-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--mix-primary);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .mix-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--mix-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .mix-highlight {
+            background: linear-gradient(to right, var(--mix-primary), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .mix-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-mix-blue {
+            background: var(--mix-primary); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-mix-blue:hover { transform: translateY(-3px); background: #357abd; color: #fff; }
+
+        .btn-mix-outline {
+            border: 2px solid #ddd; color: var(--mix-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-mix-outline:hover { border-color: var(--mix-secondary); background: #fff; color: #333; }
+
+        /* Visuals */
+        .mix-visual { position: relative; height: 450px; display: flex; align-items: center; justify-content: center; }
+        .mix-main-img { width: 90%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
+        
+        .mix-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px; border: 1px solid #f0f0f0;
+        }
+        .card-organic { top: 15%; left: -5%; animation: mixFloat 5s infinite; color: #198754; }
+        .card-paid { bottom: 15%; right: -5%; animation: mixFloat 6s infinite reverse; color: var(--mix-primary); }
+
+        /* --- 3. SERVICES SECTION --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-mix { background: var(--mix-bg-light); }
+
+        .mix-heading { font-size: 2.5rem; font-weight: 700; color: var(--mix-dark); margin-bottom: 10px; }
+        .mix-subhead { font-size: 1.1rem; color: #666; margin-bottom: 50px; }
+
+        .mix-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .mix-card:hover {
+            transform: translateY(-10px); border-color: var(--mix-primary);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .mix-icon {
+            width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; color: #fff;
+        }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+        .bg-green { background: linear-gradient(135deg, #198754, #20c997); }
+
+        .badge-smo { background: #e6fffa; color: #198754; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+        .badge-ppc { background: #eef2ff; color: #4687ed; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+
+        /* --- 4. PLATFORMS --- */
+        .plat-icon {
+            width: 80px; height: 80px; background: #fff; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 32px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; margin: 0 auto 10px;
+        }
+        .plat-icon:hover { transform: scale(1.1); color: var(--mix-primary); }
+
+        /* --- 5. STATS --- */
+        .stat-box { text-align: center; padding: 20px; border-right: 1px solid #eee; }
+        .stat-box:last-child { border-right: none; }
+        .stat-box h3 { font-size: 40px; font-weight: 800; color: var(--mix-primary); margin-bottom: 5px; }
+        .stat-box span { color: var(--mix-secondary); }
+
+        /* --- 6. CTA & FAQ --- */
+        .mix-cta {
+            background: linear-gradient(135deg, var(--mix-primary), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--mix-primary); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* --- 7. MODAL --- */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--mix-primary); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- 8. MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .mix-hero { padding-top: 100px; text-align: center; }
+            .mix-title { font-size: 2.5rem; }
+            .mix-desc { margin: 0 auto 30px auto; }
+            .mix-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-mix-blue, .btn-mix-outline { width: 80%; margin: 0 !important; }
+            
+            .mix-visual { height: 350px; margin-bottom: 40px; }
+            .mix-main-img { width: 70%; }
+            .mix-float-card { padding: 10px; font-size: 12px; }
+            
+            .stat-box { border-right: none; border-bottom: 1px solid #eee; margin-bottom: 20px; }
+            .stat-box:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="dynamic-header-container"></div>
+    
+<section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>SMO & PPC Services</h1>
+            <p class="subtitle">
+                Organic Branding + Paid Acceleration.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                Marketing
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+    <section class="mix-hero">
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="mix-visual mix-anim-zoom">
+                        <img src="Image/Services/sm-pp.png" alt="SMO & PPC" class="mix-main-img mix-floating">
+                        <div class="mix-float-card card-organic"><i class="fas fa-leaf"></i> Organic Growth</div>
+                        <div class="mix-float-card card-paid"><i class="fas fa-rocket"></i> Paid Leads</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="mix-anim-up">
+                        <span class="mix-badge"><i class="fas fa-layer-group"></i> Dual Strategy</span>
+                        <h1 class="mix-title">The Perfect Mix of <br><span class="mix-highlight">Brand & Revenue</span></h1>
+                        <p class="mix-desc">
+                            Why choose one? We combine <strong>SMO (Social Media Optimization)</strong> to build your brand loyalty and <strong>PPC (Pay-Per-Click)</strong> to generate instant leads. A complete growth engine.
+                        </p>
+                        
+                        <div class="mix-btn-group">
+                            <a href="contact.html" class="btn-mix-blue" onclick="openBagModal('Hybrid Marketing')">Start Growth Engine <i class="fas fa-arrow-right ms-2"></i></a>
+                            <a href="#services" class="btn-mix-outline ms-3">Explore Services</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-box mix-anim-up">
+                        <h3>10x</h3>
+                        <p>Faster Results with PPC</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box mix-anim-up">
+                        <h3>50%</h3>
+                        <p>Lower CPA with SMO</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box mix-anim-up">
+                        <h3>ROI</h3>
+                        <p>Balanced & Scalable</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-mix" id="services">
+        <div class="container">
+            <div class="text-center mb-5 mix-anim-up">
+                <h2 class="mix-heading">Our Hybrid <span class="mix-highlight">Solutions</span></h2>
+                <p class="mix-subhead">From building community to converting clicks.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="mix-card mix-anim-up">
+                        <span class="badge-smo mb-2 d-inline-block">SMO</span>
+                        <div class="mix-icon bg-green"><i class="fas fa-users"></i></div>
+                        <h4>Brand Community</h4>
+                        <p>Building a loyal audience on Instagram, Facebook & LinkedIn through engaging organic content.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="mix-card mix-anim-up">
+                        <span class="badge-smo mb-2 d-inline-block">SMO</span>
+                        <div class="mix-icon bg-yellow"><i class="fas fa-paint-brush"></i></div>
+                        <h4>Viral Content</h4>
+                        <p>Designing reels, carousels, and stories that get shared and boost your organic reach.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="mix-card mix-anim-up">
+                        <span class="badge-smo mb-2 d-inline-block">SMO</span>
+                        <div class="mix-icon bg-blue"><i class="fas fa-comments"></i></div>
+                        <h4>Reputation Mgmt</h4>
+                        <p>Managing comments, reviews, and messages to maintain a 5-star brand image.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="mix-card mix-anim-up">
+                        <span class="badge-ppc mb-2 d-inline-block">PPC</span>
+                        <div class="mix-icon bg-blue"><i class="fab fa-google"></i></div>
+                        <h4>Google Search Ads</h4>
+                        <p>Capturing high-intent leads searching for your services right now on Google.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="mix-card mix-anim-up">
+                        <span class="badge-ppc mb-2 d-inline-block">PPC</span>
+                        <div class="mix-icon bg-green"><i class="fab fa-facebook-f"></i></div>
+                        <h4>Meta Ads (FB/Insta)</h4>
+                        <p>Targeting specific demographics and interests to generate leads and sales instantly.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="mix-card mix-anim-up">
+                        <span class="badge-ppc mb-2 d-inline-block">PPC</span>
+                        <div class="mix-icon bg-yellow"><i class="fas fa-sync-alt"></i></div>
+                        <h4>Remarketing</h4>
+                        <p>Showing ads to people who visited your site but didn't buy, bringing them back.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 mix-anim-up">
+                <h2 class="fw-bold">We Master Every <span class="text-primary">Platform</span></h2>
+            </div>
+            <div class="row text-center justify-content-center">
+                <div class="col-6 col-md-2 mb-4"><div class="plat-icon mix-anim-up"><i class="fab fa-facebook text-primary"></i></div><p>Facebook</p></div>
+                <div class="col-6 col-md-2 mb-4"><div class="plat-icon mix-anim-up"><i class="fab fa-instagram text-danger"></i></div><p>Instagram</p></div>
+                <div class="col-6 col-md-2 mb-4"><div class="plat-icon mix-anim-up"><i class="fab fa-google text-success"></i></div><p>Google Ads</p></div>
+                <div class="col-6 col-md-2 mb-4"><div class="plat-icon mix-anim-up"><i class="fab fa-linkedin text-primary"></i></div><p>LinkedIn</p></div>
+                <div class="col-6 col-md-2 mb-4"><div class="plat-icon mix-anim-up"><i class="fab fa-youtube text-danger"></i></div><p>YouTube</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-mix">
+        <div class="container">
+            <div class="text-center mb-5 mix-anim-up">
+                <h2 class="fw-bold">Common <span class="mix-highlight">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 mix-anim-up">
+                    <div class="accordion" id="mixAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q1"><strong>SMO vs PPC: Which is better?</strong></button></h2>
+                            <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">SMO builds long-term brand value organically, while PPC gives instant sales. The best strategy is using both together for maximum impact.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q2"><strong>Can I start with small budget?</strong></button></h2>
+                            <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">Yes! You can start PPC with a small daily budget and scale up as you see ROI. SMO requires time and creativity, not ad spend.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mix-cta mix-anim-up">
+        <div class="container text-center">
+            <h2>Ready to Dominate Digital?</h2>
+            <p class="mb-4 opacity-75">Get a customized strategy combining Organic + Paid.</p>
+            <a href="contact.html" class="btn-mix-blue" style="background: #fff; color: var(--mix-primary);" onclick="openBagModal('Hybrid Quote')">Get Free Plan</a>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-3">
+                <img src="Image/mascot.png" alt="Gudda" style="width: 80px;">
+            </div>
+            <div class="form-header text-center mb-3">
+                <h4>📈 Grow: <span id="magicJobTitle">Your Business</span></h4>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-2">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" class="magic-input" placeholder="Name" required></div>
+                    <div class="col-md-6"><input type="tel" class="magic-input" placeholder="Phone" required></div>
+                    <div class="col-12"><input type="email" class="magic-input" placeholder="Email" required></div>
+                    <div class="col-12"><input type="text" class="magic-input" placeholder="Website / Page Link"></div>
+                    <div class="col-12"><button type="submit" class="btn-magic">Get Strategy</button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.mix-anim-up, .mix-anim-zoom, .mix-card, .plat-icon, .stat-box').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

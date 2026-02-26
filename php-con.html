@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website
+        Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* =========================================
+   PHP / CODEIGNITER PREMIUM STYLES (UPDATED)
+   ========================================= */
+
+    /* 1. Body & Breathing Background */
+    .php-page-body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        color: var(--text-body);
+        background: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* 2. Scroll Animation Classes (Fade Up/Zoom) */
+    .php-anim-up,
+    .php-card,
+    .php-feature-box,
+    .php-process-step,
+    .tech-box {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .php-anim-fade,
+    .comparison-table-wrapper {
+        opacity: 0;
+        transition: opacity 1.2s ease-out;
+    }
+
+    .php-anim-zoom {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .in-view {
+        opacity: 1 !important;
+        transform: translateY(0) scale(1) !important;
+    }
+
+    /* Desktop Stagger Delay for smoother look */
+    @media (min-width: 992px) {
+        .row .col-md-4:nth-child(2) .php-feature-box {
+            transition-delay: 0.2s;
+        }
+
+        .row .col-md-4:nth-child(3) .php-feature-box {
+            transition-delay: 0.4s;
+        }
+    }
+
+    /* 3. HERO SECTION (NEW PREMIUM CSS BG) */
+    .php-hero-section {
+        position: relative;
+        padding: 140px 0 100px;
+        /* Subtle moving gradient base */
+        background: linear-gradient(-45deg, #ffffff, #f2f8ff, #edf5ff, #ffffff);
+        background-size: 400% 400%;
+        animation: subtleTechFlow 20s ease infinite;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    @keyframes subtleTechFlow {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* Tech Grid Overlay pattern (CSS only) */
+    .php-hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+            radial-gradient(var(--primary-color) 0.7px, transparent 0.7px),
+            radial-gradient(var(--primary-color) 0.7px, transparent 0.7px);
+        background-size: 30px 30px;
+        background-position: 0 0, 15px 15px;
+        opacity: 0.06;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .php-badge {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        border: 1px solid rgba(70, 135, 237, 0.2);
+        padding: 8px 15px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-block;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    .php-hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--text-heading);
+        margin-bottom: 20px;
+    }
+
+    .php-text-highlight {
+        color: var(--primary-color);
+        position: relative;
+        display: inline-block;
+    }
+
+    .php-text-highlight::after {
+        content: '';
+        position: absolute;
+        bottom: 5px;
+        left: 0;
+        width: 100%;
+        height: 10px;
+        background: rgba(255, 193, 7, 0.2);
+        z-index: -1;
+    }
+
+    .php-hero-desc {
+        font-size: 1.1rem;
+        color: var(--text-body);
+        margin-bottom: 30px;
+        max-width: 500px;
+    }
+
+    /* 4. Buttons */
+    .btn-php-blue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-color);
+        color: #fff;
+        padding: 14px 35px;
+        border-radius: 60px;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 5px 15px rgba(70, 135, 237, 0.3);
+        transition: 0.3s;
+    }
+
+    .btn-php-blue:hover {
+        transform: translateY(-3px);
+        background: var(--secondary-color);
+        color: #fff;
+    }
+
+    .btn-php-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #ddd;
+        color: var(--text-heading);
+        padding: 12px 25px;
+        border-radius: 60px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: 0.3s;
+    }
+
+    .btn-php-outline:hover {
+        border-color: var(--secondary-color);
+        color: #333;
+        background: var(--primary-color);
+    }
+
+    /* 5. Metrics & Visuals */
+    .php-metrics {
+        display: flex;
+        gap: 30px;
+        border-top: 1px solid #eee;
+        padding-top: 25px;
+    }
+
+    .p-metric h4 {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--primary-color);
+        margin: 0;
+    }
+
+    .p-metric p {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .php-visual-box {
+        position: relative;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .php-main-img {
+        width: 85%;
+        z-index: 2;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+    }
+
+    .php-float-anim {
+        animation: phpFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes phpFloat {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    .php-float-badge {
+        position: absolute;
+        background: #fff;
+        padding: 10px 15px;
+        border-radius: 4px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        border-left: 4px solid var(--primary-color);
+        font-weight: 700;
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+        font-size: 14px;
+    }
+
+    .badge-top {
+        top: 15%;
+        left: 0;
+        animation: phpFloat 5s infinite 0.5s;
+    }
+
+    .badge-bottom {
+        bottom: 20%;
+        right: 0;
+        animation: phpFloat 4s infinite 1s;
+        border-color: var(--secondary-color);
+    }
+
+    /* 6. FEATURES & SERVICES */
+    .php-heading {
+        font-weight: 800;
+        color: var(--text-heading);
+    }
+
+    .php-subhead {
+        color: var(--text-body);
+        font-size: 18px;
+    }
+
+    .php-feature-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        text-align: center;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .php-feature-box:hover {
+        transform: translateY(-5px);
+        border-bottom: 4px solid var(--secondary-color);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .p-icon {
+        font-size: 32px;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+
+    .php-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 30px;
+        border: 1px solid #eee;
+        height: 100%;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .php-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(70, 135, 237, 0.1);
+    }
+
+    .php-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 0;
+        background: var(--primary-color);
+        transition: 0.3s;
+    }
+
+    .php-card:hover::before {
+        height: 100%;
+    }
+
+    .php-icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .icon-blue {
+        background: rgba(70, 135, 237, 0.1);
+        color: var(--primary-color);
+    }
+
+    .icon-yellow {
+        background: rgba(255, 193, 7, 0.1);
+        color: var(--secondary-color);
+    }
+
+    /* 7. TECH STACK & PROCESS */
+    .tech-box {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #f0f0f0;
+        transition: 0.3s;
+        margin-bottom: 20px;
+    }
+
+    .tech-box:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-color: var(--primary-color);
+    }
+
+    .php-process-step {
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        text-align: center;
+        height: 100%;
+        position: relative;
+    }
+
+    .step-num {
+        background: var(--primary-color);
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin: 0 auto 15px;
+    }
+
+    /* 8. COMPARISON & CTA */
+    .bg-light-blue {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        border-radius: 10px 10px 0 0;
+    }
+
+    .php-cta-banner {
+        background: linear-gradient(135deg, var(--primary-color), #2b5db8);
+        padding: 80px 0;
+        color: #fff;
+        margin-top: 50px;
+    }
+
+    .php-accordion .accordion-button:not(.collapsed) {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        box-shadow: none;
+    }
+
+    /* 9. RESPONSIVE */
+    @media (max-width: 991px) {
+        .php-hero-section {
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .php-btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-php-blue,
+        .btn-php-outline {
+            width: 80%;
+            margin: 0 !important;
+        }
+
+        .php-visual-box {
+            height: 300px;
+            margin-bottom: 40px;
+        }
+
+        .php-main-img {
+            width: 60%;
+        }
+    }
+</style>
+
+<body>
+    <div id="dynamic-header-container"></div>
+
+
+
+
+
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+        <div class="container">
+
+            <div class="text-content">
+                <h1>PHP / CodeIgniter</h1>
+                <p class="subtitle">
+                    Build lightning-fast, secure, and custom web applications with the power of PHP and the lightweight CodeIgniter framework.
+                </p>
+
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>›</span>
+                    PHP / CodeIgniter
+                </div>
+            </div>
+
+            <div class="visual-content">
+                <div class="tech-ring">
+                    <div class="ring-1"></div>
+                    <div class="ring-2"></div>
+                    <div class="ring-3"></div>
+                    <div class="particle p1"></div>
+                    <div class="particle p2"></div>
+                    <div class="particle p3"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="php-hero-section">
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="php-visual-box php-anim-zoom">
+                        <img src="Image/Services/php.png"
+                            alt="PHP Development" class="php-main-img php-float-anim">
+
+                        <div class="php-float-badge badge-top">
+                            <i class="fab fa-php text-primary"></i> <span>PHP 8.x</span>
+                        </div>
+                        <div class="php-float-badge badge-bottom">
+                            <i class="fas fa-fire text-warning"></i> <span>CodeIgniter 4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <span class="php-badge php-anim-up">
+                        <i class="fas fa-code me-2"></i> Custom Web Solutions
+                    </span>
+
+                    <h1 class="php-hero-title php-anim-up">
+                        Robust & Scalable <br>
+                        <span class="php-text-highlight">PHP / CodeIgniter</span>
+                    </h1>
+
+                    <p class="php-hero-desc php-anim-up">
+                        Build lightning-fast, secure, and custom web applications with the power of PHP and the
+                        lightweight CodeIgniter framework. We engineer backends that can handle millions of users.
+                    </p>
+
+                    <div class="php-btn-group php-anim-up">
+                        <a href="contact.html" class="btn btn-php-blue" onclick="openBagModal('PHP Project Inquiry')">
+                            Start Project <i class="fas fa-rocket ms-2"></i>
+                        </a>
+                        <a href="#tech-stack" class="btn btn-php-outline ms-3">
+                            View Tech Stack
+                        </a>
+                    </div>
+
+                    <div class="php-metrics mt-4 php-anim-up">
+                        <div class="p-metric">
+                            <h4>100%</h4>
+                            <p>Custom Code</p>
+                        </div>
+                        <div class="p-metric">
+                            <h4>2x</h4>
+                            <p>Faster Load</p>
+                        </div>
+                        <div class="p-metric">
+                            <h4>Secure</h4>
+                            <p>Architecture</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="php-heading php-anim-up">Why Choose <span class="text-primary">CodeIgniter?</span></h2>
+                <p class="php-subhead php-anim-up">The perfect balance of performance and simplicity.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="php-feature-box php-anim-up">
+                        <div class="p-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Blazing Fast</h3>
+                        <p>CodeIgniter is extremely lightweight (under 2MB), ensuring your website loads instantly
+                            compared to heavy frameworks.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="php-feature-box php-anim-up">
+                        <div class="p-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Top-Notch Security</h3>
+                        <p>Built-in protection against CSRF, XSS, and SQL injection attacks to keep your business data
+                            safe.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="php-feature-box php-anim-up">
+                        <div class="p-icon"><i class="fas fa-layer-group"></i></div>
+                        <h3>MVC Architecture</h3>
+                        <p>Model-View-Controller structure ensures clean code, making it easy to scale and maintain in
+                            the future.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f8fbff;" id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="php-heading php-anim-up">Our <span class="php-text-highlight">Development Services</span>
+                </h2>
+                <p class="php-subhead php-anim-up">End-to-end backend solutions for your business.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="php-card php-anim-up">
+                        <div class="php-icon-box icon-blue"><i class="fas fa-laptop-code"></i></div>
+                        <h3>Custom Web Portals</h3>
+                        <p>We build tailor-made CRM, ERP, and Management Systems designed specifically for your business
+                            workflows.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="php-card php-anim-up">
+                        <div class="php-icon-box icon-yellow"><i class="fas fa-shopping-cart"></i></div>
+                        <h3>eCommerce Solutions</h3>
+                        <p>Scalable multi-vendor marketplaces and online stores with secure payment gateway
+                            integrations.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="php-card php-anim-up">
+                        <div class="php-icon-box icon-blue"><i class="fas fa-network-wired"></i></div>
+                        <h3>API Development</h3>
+                        <p>Creating robust RESTful APIs to connect your mobile apps and third-party software seamlessly.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="php-card php-anim-up">
+                        <div class="php-icon-box icon-yellow"><i class="fas fa-sync-alt"></i></div>
+                        <h3>Migration & Upgrade</h3>
+                        <p>Moving your legacy website to the latest PHP version or migrating from other frameworks to
+                            CodeIgniter.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="php-card php-anim-up">
+                        <div class="php-icon-box icon-blue"><i class="fas fa-plug"></i></div>
+                        <h3>Plugin Development</h3>
+                        <p>Custom extensions and modules to add new features to your existing web application.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="php-card php-anim-up">
+                        <div class="php-icon-box icon-yellow"><i class="fas fa-tools"></i></div>
+                        <h3>Maintenance & Support</h3>
+                        <p>24/7 bug fixing, security patches, and performance optimization for your running
+                            applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white" id="tech-stack">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 php-anim-fade">
+                    <span class="php-badge">Our Arsenal</span>
+                    <h2 class="php-heading mb-3">Technologies We <span class="text-primary">Master</span></h2>
+                    <p class="text-muted">We don't just code; we engineer solutions using the most reliable and modern
+                        tech stack available in the market.</p>
+                    <a href="contact.html" class="btn btn-php-blue mt-3"
+                        onclick="openBagModal('Tech Consultation')">Talk to Developer</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fab fa-php fa-2x text-primary"></i>
+                                <p>PHP 8</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fas fa-fire fa-2x text-warning"></i>
+                                <p>CodeIgniter</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fas fa-database fa-2x text-secondary"></i>
+                                <p>MySQL</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fab fa-js fa-2x text-warning"></i>
+                                <p>JavaScript</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fab fa-html5 fa-2x text-danger"></i>
+                                <p>HTML5</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fab fa-css3-alt fa-2x text-primary"></i>
+                                <p>CSS3</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fas fa-server fa-2x text-dark"></i>
+                                <p>Apache</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-box php-anim-up"><i class="fab fa-github fa-2x text-dark"></i>
+                                <p>Git</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- <section class="section-padding" style="background: #fcfcfc;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="php-heading php-anim-up">Development <span class="text-primary">Lifecycle</span></h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="php-process-step php-anim-up">
+                        <div class="step-num">01</div>
+                        <h5>Requirement</h5>
+                        <p>Analyzing your business needs.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="php-process-step php-anim-up">
+                        <div class="step-num">02</div>
+                        <h5>Development</h5>
+                        <p>Coding with clean standards.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="php-process-step php-anim-up">
+                        <div class="step-num">03</div>
+                        <h5>Testing</h5>
+                        <p>Rigorous bug fixing & QA.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <div class="php-process-step php-anim-up">
+                        <div class="step-num">04</div>
+                        <h5>Deployment</h5>
+                        <p>Live server launch & support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="php-heading php-anim-up">Why <span class="text-primary">Nain Softech?</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="comparison-table-wrapper php-anim-fade">
+                        <table class="table table-borderless comparison-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Features</th>
+                                    <th class="text-center text-muted">Freelancers</th>
+                                    <th class="text-center text-primary bg-light-blue highlight-col">Nain Softech</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Code Quality</strong></td>
+                                    <td class="text-center">Messy & Unstructured</td>
+                                    <td class="text-center fw-bold highlight-col">Clean MVC Standards</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Security</strong></td>
+                                    <td class="text-center">Basic / Vulnerable</td>
+                                    <td class="text-center fw-bold highlight-col">Enterprise Grade</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Post-Launch Support</strong></td>
+                                    <td class="text-center">Unreliable</td>
+                                    <td class="text-center fw-bold highlight-col">3 Months Free Support</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f8fbff;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="php-heading php-anim-up">Common <span class="text-primary">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 php-anim-up">
+                    <div class="accordion" id="phpAccordion">
+                        <div class="accordion-item php-accordion">
+                            <h2 class="accordion-header"><button class="accordion-button" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#pq1"><strong>Is PHP still good in
+                                        2025?</strong></button></h2>
+                            <div id="pq1" class="accordion-collapse collapse show">
+                                <div class="accordion-body">Absolutely. Over 78% of the web (including Facebook and
+                                    Wikipedia) still runs on PHP. It's fast, cost-effective, and reliable.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item php-accordion">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#pq2"><strong>Why CodeIgniter over
+                                        Laravel?</strong></button></h2>
+                            <div id="pq2" class="accordion-collapse collapse">
+                                <div class="accordion-body">CodeIgniter is much faster and lightweight compared to
+                                    Laravel. If you need a high-performance app with zero bloat, CodeIgniter is the best
+                                    choice.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="php-cta-banner php-anim-fade">
+        <div class="container text-center">
+            <h2>Have an Idea? Let's Code It.</h2>
+            <p>Get a robust, secure, and scalable web application today.</p>
+            <a href="contact.html"
+                class="btn btn-light btn-lg fw-bold text-primary rounded-pill px-5 shadow-lg text-decoration-none"
+                onclick="openBagModal('PHP Final Project')">
+                Get a Quote
+            </a>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="gudda-wrapper" id="guddaBox">
+                <img src="Image/mascot.png" alt="Gudda" class="gudda-img">
+            </div>
+            <div class="magic-form-box" id="bagForm">
+                <div class="form-header">
+                    <h4>💻 Build: <span id="magicJobTitle" class="highlight-job">PHP Web App</span></h4>
+                    <p class="small text-muted">Share your requirements with us.</p>
+                </div>
+                <form id="magicCareerForm">
+                    <div class="row g-3">
+                        <input type="hidden" id="magicPosition">
+                        <div class="col-md-6"><input type="text" id="magicName" class="magic-input" placeholder="Name"
+                                required></div>
+                        <div class="col-md-6"><input type="tel" id="magicPhone" class="magic-input" placeholder="Phone"
+                                required></div>
+                        <div class="col-12"><input type="email" id="magicEmail" class="magic-input" placeholder="Email"
+                                required></div>
+                        <div class="col-12"><textarea id="magicReq" class="magic-input" rows="2"
+                                placeholder="Describe your project..."></textarea></div>
+                        <div class="col-12"><button type="submit" class="btn-magic-submit">Submit Request <i
+                                    class="fas fa-code ms-2"></i></button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.php-anim-up, .php-anim-fade, .php-anim-zoom, .php-card, .php-feature-box, .php-process-step').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+        /* =========================================
+           XAMARIN PAGE STYLES
+           ========================================= */
+        :root {
+            --xam-primary: #4687ed;   /* Brand Blue */
+            --xam-secondary: #ffc107; /* Brand Yellow */
+            --xam-dark: #333333;
+            --xam-text: #555555;
+            --xam-bg-light: #f2f7ff;
+        }
+
+
+        /* --- 1. ANIMATIONS --- */
+        .xam-anim-up, .xam-card, .process-step, .tech-item {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .xam-anim-up.active { opacity: 1; transform: translateY(0); }
+
+        .xam-anim-zoom {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .xam-anim-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* Floating Animation */
+        @keyframes xamFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .xam-floating { animation: xamFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO SECTION --- */
+        .xam-hero {
+            position: relative; padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+            overflow: hidden;
+        }
+
+        /* Blobs */
+        .xam-blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; }
+        .blob-1 { width: 450px; height: 450px; background: rgba(70, 135, 237, 0.1); top: -80px; right: -80px; }
+        .blob-2 { width: 300px; height: 300px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -50px; }
+
+        .xam-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--xam-primary);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .xam-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--xam-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .xam-highlight {
+            background: linear-gradient(to right, var(--xam-primary), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .xam-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-xam-blue {
+            background: var(--xam-primary); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-xam-blue:hover { transform: translateY(-3px); background: #357abd; color: #fff; }
+
+        .btn-xam-outline {
+            border: 2px solid #ddd; color: var(--xam-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-xam-outline:hover { border-color: var(--xam-secondary); background: #fff; color: #333; }
+
+        /* Visuals */
+        .xam-visual { position: relative; height: 400px; display: flex; align-items: center; justify-content: center; }
+        .xam-main-img { width: 85%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); }
+        
+        .xam-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px; border: 1px solid #f0f0f0;
+        }
+        .card-net { top: 20%; left: -5%; animation: xamFloat 5s infinite; color: var(--xam-primary); }
+        .card-code { bottom: 20%; right: -5%; animation: xamFloat 6s infinite reverse; color: var(--xam-secondary); }
+
+        /* --- 3. SERVICES SECTION --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-xam { background: var(--xam-bg-light); }
+
+        .xam-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .xam-card:hover {
+            transform: translateY(-10px); border-color: var(--xam-primary);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .xam-icon {
+            width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; color: #fff;
+        }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+
+        /* --- 4. PROCESS & TECH --- */
+        .process-step {
+            background: #fff; padding: 25px; border-radius: 15px; border: 1px solid #f0f0f0;
+            text-align: center; transition: 0.3s; height: 100%;
+        }
+        .process-step:hover { border-color: var(--xam-secondary); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .step-num { font-size: 40px; font-weight: 900; opacity: 0.1; color: var(--xam-primary); margin-bottom: 10px; }
+
+        .tech-item {
+            background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee;
+            text-align: center; transition: 0.3s; margin-bottom: 20px;
+        }
+        .tech-item:hover { transform: scale(1.05); border-color: var(--xam-primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* --- 5. STATS --- */
+        .stat-box { text-align: center; padding: 20px; }
+        .stat-box h3 { font-size: 40px; font-weight: 800; color: var(--xam-primary); margin-bottom: 5px; }
+        .stat-box span { color: var(--xam-secondary); }
+
+        /* --- 6. CTA & FAQ --- */
+        .xam-cta {
+            background: linear-gradient(135deg, var(--xam-primary), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--xam-primary); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* --- 7. MODAL --- */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--xam-primary); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- 8. MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .xam-hero { padding-top: 100px; text-align: center; }
+            .xam-title { font-size: 2.5rem; }
+            .xam-desc { margin: 0 auto 30px auto; }
+            .xam-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-xam-blue, .btn-xam-outline { width: 80%; margin: 0 !important; }
+            
+            .xam-visual { height: 350px; margin-bottom: 40px; }
+            .xam-main-img { width: 70%; }
+            .xam-float-card { padding: 10px; font-size: 12px; }
+        }
+    </style>
+<body>
+<div id="dynamic-header-container"></div>
+
+
+
+
+
+<section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>Xamarin & .NET MAUI</h1>
+            <p class="subtitle">
+                Enterprise-grade cross-platform apps.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                Xamarin
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+    <section class="xam-hero">
+        <div class="xam-blob blob-1"></div>
+        <div class="xam-blob blob-2"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="xam-visual xam-anim-zoom">
+                        <img src="Image/Services/xmarin.png" alt="Xamarin Development" class="xam-main-img xam-floating">
+                        <div class="xam-float-card card-net"><i class="fas fa-network-wired"></i> .NET Core</div>
+                        <div class="xam-float-card card-code"><i class="fas fa-code"></i> Shared C#</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="xam-anim-up">
+                        <span class="xam-badge"><i class="fab fa-microsoft"></i> Microsoft Technology</span>
+                        <h1 class="xam-title">Native Apps with <br><span class="xam-highlight">.NET Power</span></h1>
+                        <p class="xam-desc">
+                            We build powerful, enterprise-grade mobile applications using Xamarin and .NET MAUI. Share up to 96% of code across iOS, Android, and Windows while maintaining 100% native performance.
+                        </p>
+                        
+                        <div class="xam-btn-group">
+                            <a href="contact.html" class="btn-xam-blue" onclick="openBagModal('Xamarin Project')">Start Project <i class="fas fa-arrow-right ms-2"></i></a>
+                            <a href="#services" class="btn-xam-outline ms-3">Explore Tech</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-box xam-anim-up">
+                        <h3>96%</h3>
+                        <p>Code Reusability</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box xam-anim-up">
+                        <h3>100%</h3>
+                        <p>Native Performance</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box xam-anim-up">
+                        <h3>Secure</h3>
+                        <p>Enterprise Ready</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-xam" id="services">
+        <div class="container">
+            <div class="text-center mb-5 xam-anim-up">
+                <h2 class="fw-bold" style="color:var(--xam-dark)">Our Xamarin <span class="xam-highlight">Services</span></h2>
+                <p class="text-muted">Robust solutions for modern enterprises.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="xam-card xam-anim-up">
+                        <div class="xam-icon bg-blue"><i class="fas fa-mobile-alt"></i></div>
+                        <h4>Custom App Dev</h4>
+                        <p>Building high-performance Android & iOS apps using a single C# codebase with native UIs.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="xam-card xam-anim-up">
+                        <div class="xam-icon bg-yellow"><i class="fas fa-exchange-alt"></i></div>
+                        <h4>Migration to MAUI</h4>
+                        <p>Upgrading your existing Xamarin.Forms applications to the modern .NET MAUI framework.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="xam-card xam-anim-up">
+                        <div class="xam-icon bg-blue"><i class="fas fa-building"></i></div>
+                        <h4>Enterprise Solutions</h4>
+                        <p>Secure, scalable business apps integrated with Azure, SQL Server, and corporate APIs.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="xam-card xam-anim-up">
+                        <div class="xam-icon bg-yellow"><i class="fas fa-paint-brush"></i></div>
+                        <h4>Native UI/UX</h4>
+                        <p>Designing interfaces that access native APIs directly, ensuring a smooth user experience.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="xam-card xam-anim-up">
+                        <div class="xam-icon bg-blue"><i class="fas fa-bug"></i></div>
+                        <h4>Testing & QA</h4>
+                        <p>Using Xamarin Test Cloud to automate testing across thousands of real devices instantly.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="xam-card xam-anim-up">
+                        <div class="xam-icon bg-yellow"><i class="fas fa-tools"></i></div>
+                        <h4>Maintenance</h4>
+                        <p>Long-term support, performance monitoring, and .NET updates for your applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 xam-anim-up">
+                <h2 class="fw-bold">Technology <span style="color:var(--xam-primary)">Stack</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-6 col-md-2"><div class="tech-item xam-anim-up"><i class="fas fa-code fa-2x text-primary"></i><p class="small mt-2 mb-0">C#</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item xam-anim-up"><i class="fab fa-microsoft fa-2x text-info"></i><p class="small mt-2 mb-0">.NET MAUI</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item xam-anim-up"><i class="fas fa-layer-group fa-2x text-warning"></i><p class="small mt-2 mb-0">XAML</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item xam-anim-up"><i class="fas fa-cloud fa-2x text-primary"></i><p class="small mt-2 mb-0">Azure</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item xam-anim-up"><i class="fas fa-database fa-2x text-dark"></i><p class="small mt-2 mb-0">SQL Server</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-xam">
+        <div class="container">
+            <div class="text-center mb-5 xam-anim-up">
+                <h2 class="fw-bold">Development <span style="color:var(--xam-primary)">Lifecycle</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6"><div class="process-step xam-anim-up"><h1 class="step-num">01</h1><h5>Plan</h5><p class="small text-muted">Strategy & Tech.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step xam-anim-up"><h1 class="step-num">02</h1><h5>Code</h5><p class="small text-muted">C# & XAML.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step xam-anim-up"><h1 class="step-num">03</h1><h5>Test</h5><p class="small text-muted">Cloud Testing.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step xam-anim-up"><h1 class="step-num">04</h1><h5>Deploy</h5><p class="small text-muted">App Stores.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="xam-cta xam-anim-up">
+        <div class="container text-center">
+            <h2>Ready to Build with .NET?</h2>
+            <p class="mb-4 opacity-75">Create powerful apps for the Microsoft ecosystem and beyond.</p>
+            <a href="contact.html" class="btn-xam-blue" style="background: #fff; color: var(--xam-primary);" onclick="openBagModal('Xamarin Quote')">Get Free Quote</a>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 xam-anim-up">
+                <h2 class="fw-bold">Common <span class="text-primary">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 xam-anim-up">
+                    <div class="accordion" id="xamAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q1"><strong>Is Xamarin dead?</strong></button></h2>
+                            <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">Xamarin has evolved into .NET MAUI (Multi-platform App UI). It is the future of .NET cross-platform development and is fully supported by Microsoft.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q2"><strong>Is it good for heavy apps?</strong></button></h2>
+                            <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">Yes, because it compiles to native binaries, it offers near-native performance, making it ideal for complex, data-heavy enterprise applications.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-3">
+                <img src="Image/mascot.png" alt="Gudda" style="width: 80px;">
+            </div>
+            <div class="form-header text-center mb-3">
+                <h4>🛠️ Build: <span id="magicJobTitle">Xamarin App</span></h4>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-2">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" class="magic-input" placeholder="Name" required></div>
+                    <div class="col-md-6"><input type="tel" class="magic-input" placeholder="Phone" required></div>
+                    <div class="col-12"><input type="email" class="magic-input" placeholder="Email" required></div>
+                    <div class="col-12"><textarea class="magic-input" rows="2" placeholder="Describe your app..."></textarea></div>
+                    <div class="col-12"><button type="submit" class="btn-magic">Start Project</button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+<div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.xam-anim-up, .xam-anim-zoom, .xam-card, .process-step, .tech-item, .stat-box').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>

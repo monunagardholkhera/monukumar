@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website
+        Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* =========================================
+   REACT / NODE JS PREMIUM STYLES
+   ========================================= */
+
+    /* 1. Body & Background */
+    .rn-page-body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        color: var(--text-body);
+        background: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* 2. Scroll Animation Classes */
+    .rn-anim-up,
+    .rn-card,
+    .rn-feature-box,
+    .tech-card {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .rn-anim-fade,
+    .comparison-table-wrapper {
+        opacity: 0;
+        transition: opacity 1.2s ease-out;
+    }
+
+    .rn-anim-zoom {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .in-view {
+        opacity: 1 !important;
+        transform: translateY(0) scale(1) !important;
+    }
+
+    /* 3. HERO SECTION (CSS Animation) */
+    .rn-hero-section {
+        position: relative;
+        padding: 140px 0 100px;
+        background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    /* Atomic Grid Overlay */
+    .rn-grid-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+            linear-gradient(rgba(70, 135, 237, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(70, 135, 237, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Moving Blobs */
+    .rn-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        z-index: -1;
+        animation: rnFloat 10s infinite alternate;
+    }
+
+    .blob-blue {
+        width: 500px;
+        height: 500px;
+        top: -100px;
+        right: -100px;
+        background: rgba(70, 135, 237, 0.1);
+    }
+
+    .blob-yellow {
+        width: 400px;
+        height: 400px;
+        bottom: 0;
+        left: -100px;
+        background: rgba(255, 193, 7, 0.1);
+        animation-delay: -5s;
+    }
+
+    @keyframes rnFloat {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(30px, 40px);
+        }
+    }
+
+    /* Text & Badges */
+    .rn-badge {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        border: 1px solid rgba(70, 135, 237, 0.2);
+        padding: 8px 15px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .rn-hero-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--text-heading);
+        margin-bottom: 20px;
+    }
+
+    .rn-text-highlight {
+        background: linear-gradient(to right, var(--primary-color), #2196f3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .rn-hero-desc {
+        font-size: 1.1rem;
+        color: var(--text-body);
+        margin-bottom: 30px;
+        max-width: 500px;
+    }
+
+    /* Buttons */
+    .btn-rn-blue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-color);
+        color: #fff;
+        padding: 14px 35px;
+        border-radius: 60px;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 5px 15px rgba(70, 135, 237, 0.3);
+        transition: 0.3s;
+    }
+
+    .btn-rn-blue:hover {
+        transform: translateY(-3px);
+        background: var(--secondary-color);
+        color: #fff;
+    }
+
+    .btn-rn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #ddd;
+        color: var(--text-heading);
+        padding: 12px 25px;
+        border-radius: 60px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: 0.3s;
+    }
+
+    .btn-rn-outline:hover {
+        border-color: var(--secondary-color);
+        color: #333;
+        background: var(--secondary-color);
+    }
+
+    /* Metrics & Visuals */
+    .rn-metrics {
+        display: flex;
+        gap: 30px;
+        border-top: 1px solid #eee;
+        padding-top: 25px;
+    }
+
+    .r-metric h4 {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--primary-color);
+        margin: 0;
+    }
+
+    .r-metric p {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .rn-visual-box {
+        position: relative;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .rn-main-img {
+        width: 85%;
+        z-index: 2;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+    }
+
+    .rn-float-anim {
+        animation: rnUpDown 4s ease-in-out infinite;
+    }
+
+    @keyframes rnUpDown {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    .rn-float-card {
+        position: absolute;
+        background: #fff;
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid #eee;
+        font-weight: 700;
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+        font-size: 14px;
+    }
+
+    .card-react {
+        top: 15%;
+        left: 0;
+        animation: rnUpDown 5s infinite 0.5s;
+        color: var(--primary-color);
+    }
+
+    .card-node {
+        bottom: 20%;
+        right: 0;
+        animation: rnUpDown 4s infinite 1s;
+        color: #198754;
+    }
+
+    /* 4. FEATURES & SERVICES */
+    .rn-heading {
+        font-weight: 800;
+        color: var(--text-heading);
+    }
+
+    .rn-subhead {
+        color: var(--text-body);
+        font-size: 18px;
+    }
+
+    .rn-feature-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        text-align: center;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .rn-feature-box:hover {
+        transform: translateY(-5px);
+        border-bottom: 4px solid var(--secondary-color);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .rn-icon {
+        font-size: 32px;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+
+    .rn-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 30px;
+        border: 1px solid #eee;
+        height: 100%;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .rn-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(70, 135, 237, 0.1);
+    }
+
+    .rn-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 0;
+        background: var(--primary-color);
+        transition: 0.3s;
+    }
+
+    .rn-card:hover::before {
+        height: 100%;
+    }
+
+    .rn-icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .icon-blue {
+        background: rgba(70, 135, 237, 0.1);
+        color: var(--primary-color);
+    }
+
+    .icon-yellow {
+        background: rgba(255, 193, 7, 0.1);
+        color: var(--secondary-color);
+    }
+
+    /* 5. TECH STACK */
+    .tech-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #f0f0f0;
+        transition: 0.3s;
+        margin-bottom: 20px;
+    }
+
+    .tech-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border-color: var(--primary-color);
+    }
+
+    /* 6. COMPARISON & CTA */
+    .bg-light-rn {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        border-radius: 10px 10px 0 0;
+    }
+
+    .rn-cta-banner {
+        background: linear-gradient(135deg, var(--primary-color), #2b5db8);
+        padding: 80px 0;
+        color: #fff;
+        margin-top: 50px;
+    }
+
+    .rn-accordion .accordion-button:not(.collapsed) {
+        background: rgba(70, 135, 237, 0.08);
+        color: var(--primary-color);
+        box-shadow: none;
+    }
+
+    /* 7. RESPONSIVE */
+    @media (max-width: 991px) {
+        .rn-hero-section {
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .rn-btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-rn-blue,
+        .btn-rn-outline {
+            width: 80%;
+            margin: 0 !important;
+        }
+
+        .rn-visual-box {
+            height: 300px;
+            margin-bottom: 40px;
+        }
+
+        .rn-main-img {
+            width: 60%;
+        }
+    }
+</style>
+
+<body>
+    <div id="dynamic-header-container"></div>
+
+
+
+
+
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+        <div class="container">
+
+            <div class="text-content">
+                <h1>High-Performance React & Node.js </h1>
+                <p class="subtitle">
+                    React's Virtual DOM ensures instant updates without reloading the page, while Node's non-blocking I/O handles requests fast.
+                </p>
+
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>›</span>
+                    React & Node.js
+                </div>
+            </div>
+
+            <div class="visual-content">
+                <div class="tech-ring">
+                    <div class="ring-1"></div>
+                    <div class="ring-2"></div>
+                    <div class="ring-3"></div>
+                    <div class="particle p1"></div>
+                    <div class="particle p2"></div>
+                    <div class="particle p3"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="rn-hero-section">
+
+        <div class="rn-grid-overlay"></div>
+        <div class="rn-blob blob-blue"></div>
+        <div class="rn-blob blob-yellow"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="rn-visual-box rn-anim-zoom">
+                        <img src="Image/Services/rn.png"
+                            alt="Full Stack Dev" class="rn-main-img rn-float-anim">
+
+                        <div class="rn-float-card card-react">
+                            <i class="fab fa-react fa-spin text-primary"></i> <span>React JS</span>
+                        </div>
+                        <div class="rn-float-card card-node">
+                            <i class="fab fa-node-js text-success"></i> <span>Node JS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <span class="rn-badge rn-anim-up">
+                        <i class="fas fa-layer-group me-2"></i> Full Stack Experts
+                    </span>
+
+                    <h1 class="rn-hero-title rn-anim-up">
+                        High-Performance <br>
+                        <span class="rn-text-highlight">React & Node.js</span> Apps
+                    </h1>
+
+                    <p class="rn-hero-desc rn-anim-up">
+                        Combine the speed of React.js Frontend with the scalability of Node.js Backend. We build
+                        lightning-fast Single Page Applications (SPAs) and Real-Time systems that dominate the market.
+                    </p>
+
+                    <div class="rn-btn-group rn-anim-up">
+                        <a href="contact.html" class="btn btn-rn-blue"
+                            onclick="openBagModal('MERN Stack Project')">
+                            Start Project <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                        <a href="#services" class="btn btn-rn-outline ms-3">
+                            Our Services
+                        </a>
+                    </div>
+
+                    <div class="rn-metrics mt-4 rn-anim-up">
+                        <div class="r-metric">
+                            <h4>SPA</h4>
+                            <p>Architecture</p>
+                        </div>
+                        <div class="r-metric">
+                            <h4>10x</h4>
+                            <p>Faster UI</p>
+                        </div>
+                        <div class="r-metric">
+                            <h4>NoSQL</h4>
+                            <p>Database</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="rn-heading rn-anim-up">The Power of <span class="text-primary">MERN Stack</span></h2>
+                <p class="rn-subhead rn-anim-up">Why modern businesses prefer React & Node over traditional tech.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="rn-feature-box rn-anim-up">
+                        <div class="rn-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Blazing Speed</h3>
+                        <p>React's Virtual DOM ensures instant updates without reloading the page, while Node's
+                            non-blocking I/O handles requests fast.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="rn-feature-box rn-anim-up">
+                        <div class="rn-icon"><i class="fas fa-sync"></i></div>
+                        <h3>Real-Time Data</h3>
+                        <p>Perfect for chat apps, dashboards, and live updates. Data flows seamlessly between Client and
+                            Server instantly.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="rn-feature-box rn-anim-up">
+                        <div class="rn-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                        <h3>Infinite Scalability</h3>
+                        <p>Built for growth. Whether you have 100 users or 1 million, the Node.js architecture scales
+                            effortlessly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f4f9ff;" id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="rn-heading rn-anim-up">Complete <span class="rn-text-highlight">Development Solutions</span>
+                </h2>
+                <p class="rn-subhead rn-anim-up">From pixel-perfect UI to robust Server logic.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="rn-card rn-anim-up">
+                        <div class="rn-icon-box icon-blue"><i class="fab fa-react"></i></div>
+                        <h3>Custom React Apps</h3>
+                        <p>We build interactive Single Page Applications (SPAs) that feel like native mobile apps in the
+                            browser.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="rn-card rn-anim-up">
+                        <div class="rn-icon-box icon-yellow"><i class="fab fa-node-js"></i></div>
+                        <h3>Node.js API Dev</h3>
+                        <p>Secure and scalable RESTful & GraphQL APIs to power your web and mobile applications.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="rn-card rn-anim-up">
+                        <div class="rn-icon-box icon-blue"><i class="fas fa-shopping-bag"></i></div>
+                        <h3>MERN E-Commerce</h3>
+                        <p>Next-gen shopping platforms using React for frontend and Node/Express for secure payment
+                            handling.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="rn-card rn-anim-up">
+                        <div class="rn-icon-box icon-yellow"><i class="fas fa-plug"></i></div>
+                        <h3>Microservices</h3>
+                        <p>Breaking down monolithic apps into smaller, manageable Node.js microservices for better
+                            maintenance.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="rn-card rn-anim-up">
+                        <div class="rn-icon-box icon-blue"><i class="fas fa-paint-brush"></i></div>
+                        <h3>UI/UX Integration</h3>
+                        <p>Converting Figma/Adobe XD designs into pixel-perfect, responsive React components.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="rn-card rn-anim-up">
+                        <div class="rn-icon-box icon-yellow"><i class="fas fa-database"></i></div>
+                        <h3>Database Management</h3>
+                        <p>Expertise in MongoDB (NoSQL) for handling massive amounts of unstructured data efficiently.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 rn-anim-fade">
+                    <span class="rn-badge">Tech Arsenal</span>
+                    <h2 class="rn-heading mb-3">Modern <span class="text-primary">Tooling</span></h2>
+                    <p class="text-muted">We use the latest libraries and tools to ensure your application is
+                        future-proof and secure.</p>
+                    <a href="contact.html" class="btn btn-rn-blue mt-3"
+                        onclick="openBagModal('Tech Query')">Consult Architect</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fab fa-react fa-2x text-primary"></i>
+                                <p>React</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fab fa-node fa-2x text-success"></i>
+                                <p>Node</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fas fa-database fa-2x text-success"></i>
+                                <p>MongoDB</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fas fa-server fa-2x text-dark"></i>
+                                <p>Express</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fab fa-js fa-2x text-warning"></i>
+                                <p>Next.js</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fas fa-code-branch fa-2x text-dark"></i>
+                                <p>Redux</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fab fa-aws fa-2x text-warning"></i>
+                                <p>AWS</p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-3 text-center">
+                            <div class="tech-card rn-anim-up"><i class="fab fa-docker fa-2x text-primary"></i>
+                                <p>Docker</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #fcfcfc;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="rn-heading rn-anim-up">Why <span class="text-primary">Nain Softech?</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="comparison-table-wrapper rn-anim-fade">
+                        <table class="table table-borderless comparison-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Features</th>
+                                    <th class="text-center text-muted">Others</th>
+                                    <th class="text-center text-primary bg-light-rn highlight-col">Nain Softech</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Architecture</strong></td>
+                                    <td class="text-center">Messy Code</td>
+                                    <td class="text-center fw-bold highlight-col">Component Based</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Performance</strong></td>
+                                    <td class="text-center">Slow Loading</td>
+                                    <td class="text-center fw-bold highlight-col">Optimized (90+ Score)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Code Quality</strong></td>
+                                    <td class="text-center">Spaghetti Code</td>
+                                    <td class="text-center fw-bold highlight-col">Clean & Modular</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f8fbff;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="rn-heading rn-anim-up">Expert <span class="text-primary">Answers</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 rn-anim-up">
+                    <div class="accordion" id="rnAccordion">
+                        <div class="accordion-item rn-accordion">
+                            <h2 class="accordion-header"><button class="accordion-button" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#rq1"><strong>Why use React & Node
+                                        together?</strong></button></h2>
+                            <div id="rq1" class="accordion-collapse collapse show">
+                                <div class="accordion-body">Using JavaScript for both frontend (React) and backend
+                                    (Node) allows for faster development, easier debugging, and shared code, making the
+                                    app incredibly efficient.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item rn-accordion">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#rq2"><strong>Is Node.js good for large
+                                        apps?</strong></button></h2>
+                            <div id="rq2" class="accordion-collapse collapse">
+                                <div class="accordion-body">Yes! Giants like Netflix, Uber, and LinkedIn use Node.js.
+                                    Its event-driven architecture handles thousands of concurrent connections easily.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <section class="rn-cta-banner rn-anim-fade">
+        <div class="container text-center">
+            <h2>Ready to Scale Your Business?</h2>
+            <p>Get a high-performance web application built with the MERN Stack.</p>
+            <a href="contact.html"
+                class="btn btn-light btn-lg fw-bold text-primary rounded-pill px-5 shadow-lg text-decoration-none"
+                onclick="openBagModal('MERN Final Quote')">
+                Get a Quote
+            </a>
+        </div>
+    </section>
+
+   
+
+
+
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.rn-anim-up, .rn-anim-fade, .rn-anim-zoom, .rn-card, .rn-feature-box, .tech-card').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

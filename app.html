@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           APP DESIGN PAGE STYLES
+           ========================================= */
+        :root {
+            --app-primary: #4687ed;   /* Brand Blue */
+            --app-secondary: #ffc107; /* Brand Yellow */
+            --app-dark: #333333;
+            --app-text: #555555;
+            --app-bg-light: #f4f7fc;
+        }
+
+       
+        /* --- 1. ANIMATIONS --- */
+        .app-anim-up, .app-card, .step-item, .tech-icon {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .app-anim-up.active { opacity: 1; transform: translateY(0); }
+
+        .app-anim-zoom {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .app-anim-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* Floating Animation */
+        @keyframes appFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .app-floating { animation: appFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO SECTION --- */
+        .app-hero {
+            position: relative; padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
+            overflow: hidden;
+        }
+
+        /* Background Elements */
+        .app-blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; }
+        .blob-1 { width: 450px; height: 450px; background: rgba(70, 135, 237, 0.1); top: -80px; right: -80px; }
+        .blob-2 { width: 300px; height: 300px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -50px; }
+
+        .app-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--app-primary);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .app-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--app-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .app-highlight {
+            background: linear-gradient(to right, var(--app-primary), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .app-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-app-blue {
+            background: var(--app-primary); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-app-blue:hover { transform: translateY(-3px); background: #357abd; color: #fff; }
+
+        .btn-app-outline {
+            border: 2px solid #ddd; color: var(--app-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-app-outline:hover { border-color: var(--app-secondary); background: #fff; color: #333; }
+
+        /* Visuals */
+        .app-visual { position: relative; height: 450px; display: flex; align-items: center; justify-content: center; }
+        .app-main-img { width: 85%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); }
+        
+        .app-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px; border: 1px solid #eee;
+        }
+        .card-ios { top: 20%; left: -5%; animation: appFloat 5s infinite; color: var(--app-primary); }
+        .card-android { bottom: 20%; right: -5%; animation: appFloat 6s infinite reverse; color: #3ddc84; }
+
+        /* --- 3. SERVICES SECTION --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-app { background: var(--app-bg-light); }
+
+        .app-card {
+            background: #fff; padding: 30px; border-radius: 25px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .app-card:hover {
+            transform: translateY(-10px); border-color: var(--app-primary);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .app-icon {
+            width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+            font-size: 26px; margin-bottom: 20px; color: #fff;
+        }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+        .bg-dark { background: linear-gradient(135deg, #333, #000); }
+
+        /* --- 4. PROCESS --- */
+        .step-item {
+            background: #fff; padding: 25px; border-radius: 15px; border: 1px solid #f0f0f0;
+            text-align: center; transition: 0.3s; height: 100%;
+        }
+        .step-item:hover { border-color: var(--app-secondary); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .step-num { font-size: 40px; font-weight: 900; opacity: 0.1; color: var(--app-primary); margin-bottom: 10px; }
+
+        /* --- 5. TECH STACK --- */
+        .tech-icon {
+            background: #fff; padding: 20px; border-radius: 15px; border: 1px solid #eee;
+            text-align: center; transition: 0.3s; margin-bottom: 20px;
+        }
+        .tech-icon:hover { transform: scale(1.05); border-color: var(--app-primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* --- 6. CTA & FAQ --- */
+        .app-cta {
+            background: linear-gradient(135deg, var(--app-primary), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--app-primary); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* --- 7. MODAL --- */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--app-primary); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- 8. MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .app-hero { padding-top: 100px; text-align: center; }
+            .app-title { font-size: 2.5rem; }
+            .app-desc { margin: 0 auto 30px auto; }
+            .app-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-app-blue, .btn-app-outline { width: 80%; margin: 0 !important; }
+            
+            .app-visual { height: 350px; margin-bottom: 40px; }
+            .app-main-img { width: 70%; }
+            .app-float-card { padding: 10px; font-size: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="dynamic-header-container"></div>
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>App Design & Development</h1>
+            <p class="subtitle">
+                Turning ideas into addictive mobile experiences.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                App Design
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+    <section class="app-hero">
+        <div class="app-blob blob-1"></div>
+        <div class="app-blob blob-2"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="app-visual app-anim-zoom">
+                        <img src="Image/Services/app.png" alt="App Development" class="app-main-img app-floating">
+                        <div class="app-float-card card-ios"><i class="fab fa-apple"></i> iOS Ready</div>
+                        <div class="app-float-card card-android"><i class="fab fa-android"></i> Android</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="app-anim-up">
+                        <span class="app-badge"><i class="fas fa-mobile-alt"></i> Mobile First</span>
+                        <h1 class="app-title">Crafting Digital <br><span class="app-highlight">Addictions</span></h1>
+                        <p class="app-desc">
+                            We design and develop mobile apps that users love. From sleek UI/UX to robust performance on iOS and Android, we build products that scale.
+                        </p>
+                        
+                        <div class="app-btn-group">
+                            <a href="contact.html" class="btn-app-blue" onclick="openBagModal('App Project')">Build My App <i class="fas fa-arrow-right ms-2"></i></a>
+                            <a href="#services" class="btn-app-outline ms-3">View Services</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="app-anim-up mb-4">
+                        <h3 class="fw-bold" style="color:var(--app-primary); font-size:36px;">50+</h3>
+                        <p>Apps Launched</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="app-anim-up mb-4">
+                        <h3 class="fw-bold" style="color:var(--app-primary); font-size:36px;">4.8/5</h3>
+                        <p>Avg User Rating</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="app-anim-up mb-4">
+                        <h3 class="fw-bold" style="color:var(--app-primary); font-size:36px;">99%</h3>
+                        <p>Crash-Free Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-app" id="services">
+        <div class="container">
+            <div class="text-center mb-5 app-anim-up">
+                <h2 class="fw-bold" style="color:var(--app-dark)">Our App <span class="app-highlight">Services</span></h2>
+                <p class="text-muted">Native, Hybrid, and everything in between.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="app-card app-anim-up">
+                        <div class="app-icon bg-blue"><i class="fab fa-apple"></i></div>
+                        <h4>iOS App Development</h4>
+                        <p>High-performance native apps for iPhone & iPad using Swift, following Apple's Human Interface Guidelines.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="app-card app-anim-up">
+                        <div class="app-icon bg-yellow"><i class="fab fa-android"></i></div>
+                        <h4>Android App Development</h4>
+                        <p>Robust and scalable Android apps using Kotlin/Java, designed for the diverse Android ecosystem.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="app-card app-anim-up">
+                        <div class="app-icon bg-dark"><i class="fas fa-random"></i></div>
+                        <h4>Cross-Platform (Flutter)</h4>
+                        <p>One codebase for both iOS and Android using Flutter or React Native to save time and budget.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="app-card app-anim-up">
+                        <div class="app-icon bg-yellow"><i class="fas fa-pencil-ruler"></i></div>
+                        <h4>App UI/UX Design</h4>
+                        <p>Creating intuitive and beautiful interfaces (Figma/XD) that ensure high user retention.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="app-card app-anim-up">
+                        <div class="app-icon bg-blue"><i class="fas fa-cogs"></i></div>
+                        <h4>App Maintenance</h4>
+                        <p>Regular updates, bug fixes, and performance monitoring to keep your app running smoothly.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="app-card app-anim-up">
+                        <div class="app-icon bg-dark"><i class="fas fa-rocket"></i></div>
+                        <h4>App Store Optimization</h4>
+                        <p>Optimizing your app listing on Play Store & App Store to get more organic downloads.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 app-anim-up">
+                <h2 class="fw-bold">Development <span style="color:var(--app-primary)">Lifecycle</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6"><div class="step-item app-anim-up"><h1 class="step-num">01</h1><h5>Idea</h5><p class="small text-muted">Discovery & Strategy.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="step-item app-anim-up"><h1 class="step-num">02</h1><h5>Design</h5><p class="small text-muted">Wireframe & UI.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="step-item app-anim-up"><h1 class="step-num">03</h1><h5>Code</h5><p class="small text-muted">Agile Development.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="step-item app-anim-up"><h1 class="step-num">04</h1><h5>Launch</h5><p class="small text-muted">Store Deployment.</p></div></div>
+            </div>
+        </div>
+    </section>
+        <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 app-anim-up">
+                <h2 class="fw-bold">Common <span class="text-primary">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 app-anim-up">
+                    <div class="accordion" id="appAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q1"><strong>How much does an app cost?</strong></button></h2>
+                            <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">Cost depends on features and complexity. A basic app starts lower, while complex apps like Uber or Instagram clones cost more. Contact us for an estimate.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q2"><strong>Native vs Hybrid: Which is better?</strong></button></h2>
+                            <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">Native apps offer better performance for complex features. Hybrid (Flutter/React Native) is faster to develop and works on both iOS and Android, saving costs.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-app">
+        <div class="container">
+            <div class="text-center mb-5 app-anim-up">
+                <h2 class="fw-bold">Tools We <span style="color:var(--app-secondary)">Use</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-6 col-md-2"><div class="tech-icon app-anim-up"><i class="fab fa-swift fa-2x text-warning"></i><p class="small mt-2 mb-0">Swift</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-icon app-anim-up"><i class="fab fa-android fa-2x text-success"></i><p class="small mt-2 mb-0">Kotlin</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-icon app-anim-up"><i class="fab fa-react fa-2x text-info"></i><p class="small mt-2 mb-0">React Native</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-icon app-anim-up"><i class="fas fa-feather-alt fa-2x text-primary"></i><p class="small mt-2 mb-0">Flutter</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-icon app-anim-up"><i class="fab fa-figma fa-2x text-danger"></i><p class="small mt-2 mb-0">Figma</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="app-cta app-anim-up" style="background: linear-gradient(135deg, var(--app-primary), #2b5db8); padding: 80px 0; color: #fff; margin-top: 50px;">
+        <div class="container text-center">
+            <h2>Have an App Idea?</h2>
+            <p class="mb-4 opacity-75">Let's build something that solves problems and makes money.</p>
+            <a href="contact.html" class="btn-app-blue" style="background: #fff; color: var(--app-primary);" onclick="openBagModal('App Quote')">Get Free Quote</a>
+        </div>
+    </section>
+
+
+
+
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.app-anim-up, .app-anim-zoom, .app-card, .step-item, .tech-icon').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

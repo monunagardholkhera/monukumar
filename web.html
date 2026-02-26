@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website
+        Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+        /* =========================================
+           GLOBAL STYLES & VARIABLES
+           ========================================= */
+        :root {
+            --ns-blue: #4687ed;
+            --ns-yellow: #ffc107;
+            --ns-dark: #222222;
+            --ns-text: #555555;
+            --ns-bg-light: #f8fbff;
+            --ns-bg-section: #ffffff;
+        }
+
+        /* --- Animations --- */
+        .ns-anim-up {
+            opacity: 0; transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .ns-anim-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- Section Styling --- */
+        .ns-section {
+            padding: 80px 0;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .ns-section:nth-child(even) { background-color: var(--ns-bg-light); }
+        
+        /* Headings */
+        .ns-sec-title {
+            font-size: 2.2rem; font-weight: 800; color: var(--ns-dark);
+            text-align: center; margin-bottom: 10px; position: relative; z-index: 2;
+        }
+        .ns-sec-title span { color: var(--ns-blue); }
+        .ns-sec-desc {
+            text-align: center; max-width: 700px; margin: 0 auto 50px;
+            font-size: 1rem; color: #777; position: relative; z-index: 2;
+        }
+
+        /* --- Cards (Equal Height) --- */
+        .ns-row-eq-height { display: flex; flex-wrap: wrap; justify-content: center; }
+        .ns-col-stretch { display: flex; margin-bottom: 30px; }
+
+        .ns-card {
+            background: #fff; border-radius: 15px; width: 100%;
+            border: 1px solid #eee; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s; display: flex; flex-direction: column;
+            overflow: hidden; position: relative;
+        }
+        .ns-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(70, 135, 237, 0.15);
+            border-color: var(--ns-blue);
+        }
+
+        /* Popular/Recommended Badge */
+        .ns-popular { border: 2px solid var(--ns-blue); transform: scale(1.02); z-index: 2; }
+        .ns-popular:hover { transform: scale(1.02) translateY(-10px); }
+        
+        .ns-badge {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            background: var(--ns-yellow); color: #000; font-weight: 700;
+            font-size: 11px; padding: 4px 15px; border-radius: 0 0 10px 10px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* Card Parts */
+        .ns-card-header {
+            padding: 30px 20px 20px; text-align: center; border-bottom: 1px dashed #eee;
+            background: linear-gradient(180deg, #fff 0%, #fcfcfc 100%);
+        }
+        .ns-plan-name { font-size: 20px; font-weight: 700; color: var(--ns-dark); margin-bottom: 5px; }
+        .ns-price { font-size: 28px; font-weight: 800; color: var(--ns-blue); }
+        .ns-price span { font-size: 13px; font-weight: 500; color: #999; }
+        .ns-sub-txt { font-size: 12px; color: #666; font-weight: 500; margin-top: 2px; }
+
+        .ns-card-body { padding: 25px; flex-grow: 1; }
+        
+        .ns-list { list-style: none; padding: 0; margin: 0; }
+        .ns-list li {
+            font-size: 13px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+        }
+        .ns-list li i { color: var(--ns-yellow); margin-top: 4px; flex-shrink: 0; }
+        
+        .ns-cat-head {
+            font-size: 14px; font-weight: 700; color: var(--ns-blue);
+            margin: 15px 0 10px; text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 5px;
+        }
+
+        .ns-card-footer { padding: 0 25px 30px; }
+        
+        .ns-btn {
+            width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 14px;
+            border: none; cursor: pointer; transition: 0.3s;
+        }
+        .ns-btn-blue { background: var(--ns-blue); color: #fff; box-shadow: 0 5px 15px rgba(70, 135, 237, 0.2); }
+        .ns-btn-blue:hover { background: var(--ns-yellow); box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3); }
+
+        /* --- Modal --- */
+        .ns-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);
+        }
+        .ns-modal.active { display: flex; }
+        .ns-modal-box {
+            background: #fff; padding: 30px; border-radius: 15px; width: 90%; max-width: 420px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2); animation: popIn 0.3s ease; position: relative;
+        }
+        @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .ns-close { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #999; }
+        
+        .ns-input { width: 100%; padding: 10px 15px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
+        .ns-submit { width: 100%; padding: 12px; background: var(--ns-blue); color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+
+        @media (max-width: 991px) {
+            .ns-sec-title { font-size: 1.8rem; }
+            .ns-card.ns-popular { transform: scale(1); border-color: var(--ns-blue); }
+        }
+    </style>
+
+
+<body>
+    <div id="dynamic-header-container"></div>
+
+
+
+
+
+    <section class="about-banner" style="background-image: url('Image/hero1.png');">
+        <div class="container">
+
+            <div class="text-content">
+                <h1>Web development</h1>
+                <p class="subtitle">
+                   Save Big On Small Business With Our Website Development Packages In Jaipur.
+                </p>
+
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>›</span>
+                    Web development
+                </div>
+            </div>
+
+            <div class="visual-content">
+                <div class="tech-ring">
+                    <div class="ring-1"></div>
+                    <div class="ring-2"></div>
+                    <div class="ring-3"></div>
+                    <div class="particle p1"></div>
+                    <div class="particle p2"></div>
+                    <div class="particle p3"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<section class="ns-section" id="web-dev">
+        <div class="container">
+            <h2 class="ns-sec-title ns-anim-up">Website Development <br><span>Packages</span></h2>
+            <p class="ns-sec-desc ns-anim-up">Save Big On Small Business With Our Website Development Packages In Jaipur</p>
+
+            <div class="row ns-row-eq-height justify-content-center">
+                
+                <div class="col-lg-4 col-md-6 ns-col-stretch">
+                    <div class="ns-card ns-anim-up">
+                        <div class="ns-card-header">
+                            <div class="ns-plan-name">Silver Plan</div>
+                            <div class="ns-price">₹15,000 <span>/month</span></div>
+                            <div class="ns-sub-txt">(10 Post) *As per image text</div>
+                        </div>
+                        <div class="ns-card-body">
+                            <ul class="ns-list">
+                                <li><i class="fas fa-check"></i> Upto 20 Pages</li>
+                                <li><i class="fas fa-check"></i> Logo & Slider</li>
+                                <li><i class="fas fa-check"></i> Dynamic Website</li>
+                                <li><i class="fas fa-check"></i> Domain - 1st Year Free (.com or .in)</li>
+                                <li><i class="fas fa-check"></i> Hosting Free For 1st Year</li>
+                                <li><i class="fas fa-check"></i> 1 Email – 500 MB Quota</li>
+                                <li><i class="fas fa-check"></i> 1 Contact Form</li>
+                                <li><i class="fas fa-check"></i> Free SSL & Testimonials</li>
+                                <li><i class="fas fa-check"></i> Gallery Section & Chat Feature</li>
+                                <li><i class="fas fa-check"></i> Social Profile Link</li>
+                                <li><i class="fas fa-check"></i> Click to Call/Email/Whatsapp</li>
+                                <li><i class="fas fa-check"></i> Mobile Responsive</li>
+                                <li><i class="fas fa-check"></i> Login Details Will Be Given</li>
+                                <li><i class="fas fa-check"></i> Renewal – 2000 Rs + Domain + GST</li>
+                                <li><i class="fas fa-check"></i> Support – 500 Rs/Hr</li>
+                            </ul>
+                        </div>
+                        <div class="ns-card-footer">
+                            <button class="ns-btn ns-btn-blue" onclick="openForm('Web Dev - Silver Plan')">Contact Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 ns-col-stretch">
+                    <div class="ns-card ns-popular ns-anim-up">
+                        <div class="ns-badge">Recommended</div>
+                        <div class="ns-card-header">
+                            <div class="ns-plan-name">Gold Plan</div>
+                            <div class="ns-price">₹25,000 <span>/month</span></div>
+                        </div>
+                        <div class="ns-card-body">
+                            <ul class="ns-list">
+                                <li><i class="fas fa-check"></i> <strong>Upto 30 Pages</strong></li>
+                                <li><i class="fas fa-check"></i> Logo & Slider</li>
+                                <li><i class="fas fa-check"></i> Dynamic Website</li>
+                                <li><i class="fas fa-check"></i> Domain - 1st Year Free (.com or .in)</li>
+                                <li><i class="fas fa-check"></i> Hosting Free For 1st Year</li>
+                                <li><i class="fas fa-check"></i> <strong>2 Email – 500 MB Quota</strong></li>
+                                <li><i class="fas fa-check"></i> 1 Contact Form</li>
+                                <li><i class="fas fa-check"></i> Free SSL & Testimonials</li>
+                                <li><i class="fas fa-check"></i> Gallery Section & Chat Feature</li>
+                                <li><i class="fas fa-check"></i> Social Profile Link</li>
+                                <li><i class="fas fa-check"></i> Click to Call/Email/Whatsapp</li>
+                                <li><i class="fas fa-check"></i> Mobile Responsive</li>
+                                <li><i class="fas fa-check"></i> Login Details Will Be Given</li>
+                                <li><i class="fas fa-check"></i> Renewal – 3000 Rs + Domain + GST</li>
+                                <li><i class="fas fa-check"></i> Support – 500 Rs/Hr</li>
+                                <li><i class="fas fa-check"></i> 500rs/Extra Page</li>
+                                <li><i class="fas fa-check"></i> Free 4 Hours Support</li>
+                            </ul>
+                        </div>
+                        <div class="ns-card-footer">
+                            <button class="ns-btn ns-btn-blue" onclick="openForm('Web Dev - Gold Plan')">Contact Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 ns-col-stretch">
+                    <div class="ns-card ns-anim-up">
+                        <div class="ns-card-header">
+                            <div class="ns-plan-name">Diamond Plan</div>
+                            <div class="ns-price">₹45,000 <span>/month</span></div>
+                        </div>
+                        <div class="ns-card-body">
+                            <ul class="ns-list">
+                                <li><i class="fas fa-check"></i> <strong>Upto 50 Products</strong></li>
+                                <li><i class="fas fa-check"></i> Logo & Slider</li>
+                                <li><i class="fas fa-check"></i> <strong>3 Contact Forms</strong></li>
+                                <li><i class="fas fa-check"></i> Domain - 1st Year Free (.com or .in)</li>
+                                <li><i class="fas fa-check"></i> <strong>2 Email – 500 MB Quota</strong></li>
+                                <li><i class="fas fa-check"></i> Free SSL & Testimonials</li>
+                                <li><i class="fas fa-check"></i> Gallery Section & Chat Feature</li>
+                                <li><i class="fas fa-check"></i> Social Profile Link</li>
+                                <li><i class="fas fa-check"></i> Click to Call/Email/Whatsapp</li>
+                                <li><i class="fas fa-check"></i> Mobile Responsive</li>
+                                <li><i class="fas fa-check"></i> Support – 500 Rs/Hr</li>
+                                <li><i class="fas fa-check"></i> 500Rs/Extra page</li>
+                                <li><i class="fas fa-check"></i> Free 4 Hours Support</li>
+                            </ul>
+                        </div>
+                        <div class="ns-card-footer">
+                            <button class="ns-btn ns-btn-blue" onclick="openForm('Web Dev - Diamond Plan')">Contact Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <div class="ns-modal" id="contactModal">
+        <div class="ns-modal-box">
+            <span class="ns-close" onclick="closeForm()">&times;</span>
+            <div class="text-center mb-4">
+                <h4 style="margin:0; color:var(--ns-dark);">Get Started</h4>
+                <p style="font-size:13px; color:#777;">Plan: <span id="planNameDisplay" style="color:var(--ns-blue); font-weight:600;"></span></p>
+            </div>
+            <form id="nsForm">
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <input type="hidden" name="subject" value="New Service Inquiry">
+                <input type="hidden" name="plan" id="planInput">
+
+                <input type="text" name="name" class="ns-input" placeholder="Your Name" required>
+                <input type="tel" name="phone" class="ns-input" placeholder="Phone Number" required>
+                <input type="email" name="email" class="ns-input" placeholder="Email Address" required>
+                
+                <button type="submit" class="ns-submit">Request Quote</button>
+                <div id="formResult" style="text-align:center; font-size:13px; margin-top:10px;"></div>
+            </form>
+        </div>
+    </div>
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+<script>
+        const modal = document.getElementById('contactModal');
+        const planDisplay = document.getElementById('planNameDisplay');
+        const planInput = document.getElementById('planInput');
+        const result = document.getElementById('formResult');
+
+        function openForm(plan) {
+            planDisplay.innerText = plan;
+            planInput.value = plan;
+            modal.classList.add('active');
+            result.innerText = '';
+        }
+
+        function closeForm() {
+            modal.classList.remove('active');
+        }
+
+        window.onclick = function(e) {
+            if (e.target == modal) closeForm();
+        }
+
+        // Animation on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.ns-anim-up').forEach(el => observer.observe(el));
+
+        // Form Submit
+        document.getElementById('nsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.ns-submit');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+
+            const formData = new FormData(this);
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(async (response) => {
+                if (response.status == 200) {
+                    result.innerHTML = '<span style="color:green">Sent Successfully!</span>';
+                    this.reset();
+                    setTimeout(() => { closeForm(); btn.innerHTML = originalText; btn.disabled = false; }, 2000);
+                } else {
+                    result.innerHTML = '<span style="color:red">Error. Try again.</span>';
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            })
+            .catch(() => {
+                result.innerHTML = '<span style="color:red">Network Error.</span>';
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

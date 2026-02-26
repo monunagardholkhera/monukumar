@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================================
+           1. ROOT VARIABLES
+           ========================================= */
+        :root {
+            --primary-color: #4687ed;   /* Blue */
+            --secondary-color: #ffc107; /* Yellow */
+            --text-heading: #333333;
+            --text-body: #555555;
+            --bg-light: #f8fbff;
+        }
+
+        /* =========================================
+           2. GLOBAL STYLES & ANIMATIONS
+           ========================================= */
+     
+
+
+        @keyframes seoGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Fade Up Animation */
+        .seo-anim-up, .seo-card, .process-box, .stat-box, .industry-pill {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .seo-anim-fade, .comparison-table-wrapper {
+            opacity: 0;
+            transition: opacity 1.2s ease-out;
+        }
+
+        .seo-anim-zoom {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Trigger Class */
+        .in-view {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+        }
+
+        /* Floating Animation */
+        @keyframes seoUpDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .seo-float-anim { animation: seoUpDown 4s ease-in-out infinite; }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        .seo-hero-section {
+            position: relative;
+            padding: 140px 0 100px;
+            z-index: 1;
+            overflow: hidden; /* Important for blobs */
+        }
+
+        .seo-grid-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(var(--primary-color) 0.5px, transparent 0.5px);
+            background-size: 30px 30px; opacity: 0.05; pointer-events: none;
+        }
+
+        /* Blobs */
+        .seo-blob {
+            position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1;
+            animation: seoFloat 10s infinite alternate;
+        }
+        .blob-blue { width: 500px; height: 500px; top: -100px; right: -100px; background: rgba(70, 135, 237, 0.1); }
+        .blob-yellow { width: 400px; height: 400px; bottom: 0; left: -100px; background: rgba(255, 193, 7, 0.1); animation-delay: -5s; }
+
+        @keyframes seoFloat {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        /* Text Styling */
+        .seo-badge {
+            background: rgba(70, 135, 237, 0.08); color: var(--primary-color);
+            border: 1px solid rgba(70, 135, 237, 0.2); padding: 8px 15px;
+            border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+        .seo-hero-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--text-heading); margin-bottom: 20px; line-height: 1.2;
+        }
+        .seo-text-highlight {
+            background: linear-gradient(to right, var(--primary-color), #2a5db0);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .seo-hero-desc {
+            font-size: 1.1rem; color: var(--text-body); margin-bottom: 30px; max-width: 500px;
+        }
+
+        /* Buttons */
+        .btn-seo-blue {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--primary-color); color: #fff; padding: 14px 35px; border-radius: 50px; font-weight: 700;
+            text-decoration: none !important; box-shadow: 0 10px 25px rgba(70, 135, 237, 0.3); transition: 0.3s;
+        }
+        .btn-seo-blue:hover { transform: translateY(-3px); background: #357abd; color: #fff; }
+
+        .btn-seo-outline {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid #ddd; color: var(--text-heading); padding: 12px 25px; border-radius: 50px; font-weight: 600;
+            text-decoration: none !important; transition: 0.3s;
+        }
+        .btn-seo-outline:hover { border-color: var(--secondary-color); color: #333; background: #fff; }
+
+        /* Visuals */
+        .seo-visual-box { position: relative; height: 400px; display: flex; align-items: center; justify-content: center; }
+        .seo-main-img { width: 85%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
+        
+        .seo-float-card {
+            position: absolute; background: #fff; padding: 10px 15px; border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); border: 1px solid #eee;
+            font-weight: 700; display: flex; gap: 10px; z-index: 3; font-size: 14px;
+        }
+        .card-top { top: 15%; left: 0; animation: seoUpDown 5s infinite 0.5s; color: var(--primary-color); }
+        .card-bottom { bottom: 20%; right: 0; animation: seoUpDown 4s infinite 1s; color: var(--secondary-color); }
+
+        /* Metrics */
+        .seo-metrics { display: flex; gap: 30px; border-top: 1px solid #eee; padding-top: 25px; }
+        .s-metric h4 { font-size: 28px; font-weight: 900; color: var(--primary-color); margin: 0; }
+        .s-metric p { font-size: 13px; font-weight: 600; margin: 0; text-transform: uppercase; }
+
+        /* --- SECTIONS --- */
+        .section-padding { padding: 80px 0; }
+        .seo-heading { font-weight: 800; color: var(--text-heading); margin-bottom: 10px; }
+        .seo-subhead { font-size: 1.1rem; color: var(--text-body); }
+
+        /* Cards */
+        .seo-card {
+            background: #fff; border-radius: 20px; padding: 30px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%;
+        }
+        .seo-card:hover {
+            transform: translateY(-8px); border-color: var(--primary-color);
+            box-shadow: 0 15px 30px rgba(70, 135, 237, 0.1);
+        }
+        .seo-icon-box {
+            width: 60px; height: 60px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;
+        }
+        .icon-blue { background: rgba(70, 135, 237, 0.1); color: var(--primary-color); }
+        .icon-yellow { background: rgba(255, 193, 7, 0.1); color: var(--secondary-color); }
+
+        /* Process */
+        .process-box {
+            background: #fff; padding: 25px; border-radius: 15px; border: 1px solid #f0f0f0;
+            transition: 0.3s; height: 100%;
+        }
+        .process-box:hover { border-color: var(--secondary-color); box-shadow: 0 10px 20px rgba(255, 193, 7, 0.1); }
+        .p-num { font-size: 40px; font-weight: 900; opacity: 0.2; margin-bottom: 5px; }
+
+        /* Comparison Table */
+        .comparison-table-wrapper {
+            background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            padding: 20px; overflow: hidden;
+        }
+        .comparison-table th { padding: 15px; font-size: 18px; }
+        .comparison-table td { padding: 15px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+        .highlight-col { color: var(--primary-color); font-weight: bold; }
+
+        /* CTA */
+        .seo-cta-banner {
+            background: linear-gradient(135deg, var(--primary-color), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+
+        /* FAQ */
+        .accordion-button:not(.collapsed) { background: rgba(70, 135, 237, 0.08); color: var(--primary-color); box-shadow: none; }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* Modal */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 15px; width: 90%; max-width: 450px; position: relative; }
+        .magic-close { position: absolute; top: 10px; right: 10px; border: none; background: none; font-size: 20px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn-magic-submit { width: 100%; padding: 10px; background: var(--primary-color); color: #fff; border: none; border-radius: 5px; font-weight: bold; }
+
+        /* =========================================
+           4. MOBILE RESPONSIVE QUERIES
+           ========================================= */
+        @media (max-width: 991px) {
+            /* Hero Section */
+            .seo-hero-section {
+                padding-top: 100px;
+                text-align: center;
+            }
+            .seo-hero-title {
+                font-size: 2.2rem;
+            }
+            .seo-hero-desc {
+                margin: 0 auto 30px auto;
+            }
+            
+            /* Buttons */
+            .seo-btn-group {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .btn-seo-blue, .btn-seo-outline {
+                width: 80%;
+                margin: 0 !important;
+            }
+
+            /* Visuals */
+            .seo-visual-box {
+                height: 320px;
+                margin-bottom: 40px;
+            }
+            .seo-main-img {
+                width: 65%;
+            }
+            .seo-float-card {
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+
+            /* Metrics */
+            .seo-metrics {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            /* General Sections */
+            .section-padding {
+                padding: 60px 0;
+            }
+            .comparison-table-wrapper {
+                overflow-x: auto;
+            }
+            .comparison-table {
+                min-width: 600px;
+            }
+        }
+
+        /* Extra Small Devices */
+        @media (max-width: 576px) {
+            .seo-hero-title {
+                font-size: 2rem;
+            }
+            .btn-seo-blue, .btn-seo-outline {
+                width: 100%;
+            }
+            .seo-visual-box {
+                height: 280px;
+            }
+            .seo-main-img {
+                width: 80%;
+            }
+            .s-metric h4 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="seo-page-body">
+
+    <div id="dynamic-header-container"></div>
+
+    <section class="about-banner seo-anim-fade" style="background: #1a1a1a; padding: 80px 0; color: #fff;">
+        <div class="container">
+            <div class="text-content">
+                <h1 class="fw-bold">Search Engine Optimization</h1>
+                <p class="opacity-75">We use 100% White-Hat strategies to rank your website on top.</p>
+                <div class="small mt-2">
+                    <a href="index.html" class="text-white text-decoration-none">Home</a> <span class="mx-2">›</span> SEO Experts
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seo-hero-section">
+        <div class="seo-blob blob-blue"></div>
+        <div class="seo-blob blob-yellow"></div>
+        <div class="seo-grid-overlay"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="seo-visual-box seo-anim-zoom">
+                        <img src="Image/Services/Seo.png" alt="SEO Growth" class="seo-main-img seo-float-anim">
+                        <div class="seo-float-card card-top"><i class="fas fa-chart-line text-primary"></i> <span>Traffic +300%</span></div>
+                        <div class="seo-float-card card-bottom"><i class="fas fa-trophy text-warning"></i> <span>Rank #1</span></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <span class="seo-badge seo-anim-up"><i class="fas fa-search me-2"></i> SEO Experts</span>
+                    <h1 class="seo-hero-title seo-anim-up">Be Found First on <br><span class="seo-text-highlight">Google Search</span></h1>
+                    <p class="seo-hero-desc seo-anim-up">
+                        Stop chasing traffic, attract it. We use data-driven SEO strategies to rank your website, increase organic traffic, and generate leads without paid ads.
+                    </p>
+                    
+                    <div class="seo-btn-group seo-anim-up">
+                        <a href="javascript:void(0);" class="btn btn-seo-blue" onclick="openBagModal('SEO Audit')">Get Free Audit <i class="fas fa-arrow-right ms-2"></i></a>
+                        <a href="#process" class="btn btn-seo-outline ms-3">How It Works?</a>
+                    </div>
+                    
+                    <div class="seo-metrics mt-4 seo-anim-up">
+                        <div class="s-metric"><h4>#1</h4><p>Rankings</p></div>
+                        <div class="s-metric"><h4>10x</h4><p>Traffic</p></div>
+                        <div class="s-metric"><h4>24/7</h4><p>Monitoring</p></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="seo-services-section section-padding" id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="seo-heading seo-anim-up">Our <span class="text-primary">SEO Solutions</span></h2>
+                <p class="seo-subhead seo-anim-up">Complete optimization for sustained growth.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="seo-card seo-anim-up">
+                        <div class="seo-icon-box icon-blue"><i class="fas fa-laptop-code"></i></div>
+                        <h3>Technical SEO</h3>
+                        <p class="text-muted small">Fixing site speed, mobile issues, and crawl errors for Google.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="seo-card seo-anim-up">
+                        <div class="seo-icon-box icon-yellow"><i class="fas fa-key"></i></div>
+                        <h3>On-Page Setup</h3>
+                        <p class="text-muted small">Optimizing Meta Tags, Headings, and Content with keywords.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="seo-card seo-anim-up">
+                        <div class="seo-icon-box icon-blue"><i class="fas fa-link"></i></div>
+                        <h3>Backlinks</h3>
+                        <p class="text-muted small">Creating high-quality links from trusted websites to boost DA.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="seo-card seo-anim-up">
+                        <div class="seo-icon-box icon-yellow"><i class="fas fa-pen-nib"></i></div>
+                        <h3>Content Strategy</h3>
+                        <p class="text-muted small">Writing SEO-friendly blogs and pages that solve user problems.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="seo-card seo-anim-up">
+                        <div class="seo-icon-box icon-blue"><i class="fas fa-shopping-cart"></i></div>
+                        <h3>E-Commerce SEO</h3>
+                        <p class="text-muted small">Specialized optimization for online stores to sell more products.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="seo-card seo-anim-up">
+                        <div class="seo-icon-box icon-yellow"><i class="fas fa-chart-pie"></i></div>
+                        <h3>Reporting</h3>
+                        <p class="text-muted small">Transparent monthly reports showing rankings and traffic.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seo-process-section section-padding" id="process" style="background: #fff;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 seo-anim-fade text-center text-lg-start">
+                    <span class="seo-badge">Our Roadmap</span>
+                    <h2 class="seo-heading mb-3">The <span class="text-primary">4-Step</span> Formula</h2>
+                    <p class="text-muted">SEO isn't magic; it's engineering. Here is how we guarantee results using your brand strategy.</p>
+                    <a href="javascript:void(0);" class="btn btn-seo-blue mt-3" onclick="openBagModal('SEO Strategy')">Start Strategy</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="process-box seo-anim-up"><h1 class="p-num text-primary">01</h1><h5>Audit</h5><p class="small text-muted">Analyzing site health.</p></div></div>
+                        <div class="col-md-6"><div class="process-box seo-anim-up"><h1 class="p-num text-warning">02</h1><h5>Fix</h5><p class="small text-muted">Resolving technical bugs.</p></div></div>
+                        <div class="col-md-6"><div class="process-box seo-anim-up"><h1 class="p-num text-primary">03</h1><h5>Content</h5><p class="small text-muted">Building authority links.</p></div></div>
+                        <div class="col-md-6"><div class="process-box seo-anim-up"><h1 class="p-num text-warning">04</h1><h5>Scale</h5><p class="small text-muted">Tracking and expanding.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5 seo-anim-up">
+                <h2 class="seo-heading">Why Choose <span class="text-primary">Nain Softech?</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 seo-anim-fade">
+                    <div class="comparison-table-wrapper">
+                        <table class="table table-borderless comparison-table w-100">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Features</th>
+                                    <th class="text-center text-muted">Others</th>
+                                    <th class="text-center highlight-col">Nain Softech</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Strategy</strong></td><td class="text-center">Guesswork</td><td class="text-center fw-bold highlight-col">Data-Driven</td></tr>
+                                <tr><td><strong>Techniques</strong></td><td class="text-center">Black Hat (Risky)</td><td class="text-center fw-bold highlight-col">100% White Hat</td></tr>
+                                <tr><td><strong>Results</strong></td><td class="text-center">Slow / None</td><td class="text-center fw-bold highlight-col">Guaranteed Growth</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #f8fbff;">
+        <div class="container">
+            <div class="text-center mb-5 seo-anim-up">
+                <h2 class="seo-heading">Expert <span class="text-primary">Answers</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 seo-anim-up">
+                    <div class="accordion" id="seoAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#sq1"><strong>How long does SEO take?</strong></button></h2>
+                            <div id="sq1" class="accordion-collapse collapse show"><div class="accordion-body">SEO is long-term. Significant improvements are seen in 3-6 months, but initial movement starts within weeks.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#sq2"><strong>Do you guarantee #1 rank?</strong></button></h2>
+                            <div id="sq2" class="accordion-collapse collapse"><div class="accordion-body">No ethical agency guarantees #1 because Google algorithms change. However, we guarantee traffic growth and leads.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seo-cta-banner seo-anim-fade">
+        <div class="container text-center">
+            <h2>Ready to Rank #1 on Google?</h2>
+            <p class="mb-4">Let's drive organic traffic to your business.</p>
+            <a href="javascript:void(0);" class="btn btn-light btn-lg fw-bold text-primary rounded-pill px-5 shadow" onclick="openBagModal('SEO Project Start')">Start SEO Now</a>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-3">
+                <img src="Image/mascot.png" alt="Gudda" style="width: 80px;">
+            </div>
+            <div class="form-header text-center mb-3">
+                <h4>🔍 Audit: <span id="magicJobTitle">SEO Website</span></h4>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-2">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" id="magicName" class="magic-input" placeholder="Your Name" required></div>
+                    <div class="col-md-6"><input type="tel" id="magicPhone" class="magic-input" placeholder="Mobile Number" required></div>
+                    <div class="col-12"><input type="email" id="magicEmail" class="magic-input" placeholder="Email Address" required></div>
+                    <div class="col-12"><input type="text" id="magicLocation" class="magic-input" placeholder="Website URL"></div>
+                    <div class="col-12"><button type="submit" class="btn-magic-submit">Check Score <i class="fas fa-chart-bar ms-2"></i></button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+
+    <script>
+        // --- ANIMATION LOGIC ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.seo-anim-up, .seo-anim-fade, .seo-anim-zoom, .seo-card, .process-box, .stat-box, .industry-pill').forEach(el => observer.observe(el));
+        });
+
+        // --- MODAL LOGIC ---
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

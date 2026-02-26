@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nainsoftech - (Health Care Digital Marketing Company in Jaipur)- SEO | Google Ads | SMO | Website Development | GMB Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+        /* =========================================
+           SHOPIFY & DRUPAL PAGE STYLES
+           ========================================= */
+        :root {
+            --sd-primary: #4687ed;   /* Brand Blue */
+            --sd-secondary: #ffc107; /* Brand Yellow */
+            --sd-dark: #333333;
+            --sd-text: #555555;
+            --sd-bg-light: #f6faff;
+        }
+
+       
+
+        /* --- 1. ANIMATIONS --- */
+        .sd-anim-up, .sd-card, .process-step, .tech-item {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .sd-anim-up.active { opacity: 1; transform: translateY(0); }
+
+        .sd-anim-zoom {
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .sd-anim-zoom.active { opacity: 1; transform: scale(1); }
+
+        /* Floating Animation */
+        @keyframes sdFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .sd-floating { animation: sdFloat 4s ease-in-out infinite; }
+
+        /* --- 2. HERO SECTION --- */
+        .sd-hero {
+            position: relative; padding: 140px 0 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            overflow: hidden;
+        }
+
+        /* Blobs */
+        .sd-blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; }
+        .blob-1 { width: 450px; height: 450px; background: rgba(70, 135, 237, 0.1); top: -80px; right: -80px; }
+        .blob-2 { width: 300px; height: 300px; background: rgba(255, 193, 7, 0.15); bottom: 0; left: -50px; }
+
+        .sd-badge {
+            background: rgba(70, 135, 237, 0.1); color: var(--sd-primary);
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 14px;
+            display: inline-block; margin-bottom: 20px;
+        }
+
+        .sd-title {
+            font-size: 3.5rem; font-weight: 800; color: var(--sd-dark); line-height: 1.2; margin-bottom: 20px;
+        }
+        .sd-highlight {
+            background: linear-gradient(to right, var(--sd-primary), #2b5db8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .sd-desc { font-size: 1.1rem; margin-bottom: 30px; max-width: 550px; }
+
+        /* Buttons */
+        .btn-sd-blue {
+            background: var(--sd-primary); color: #fff; padding: 14px 35px; border-radius: 50px;
+            font-weight: 700; border: none; box-shadow: 0 10px 20px rgba(70, 135, 237, 0.3);
+            transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-sd-blue:hover { transform: translateY(-3px); background: #357abd; color: #fff; }
+
+        .btn-sd-outline {
+            border: 2px solid #ddd; color: var(--sd-dark); padding: 12px 30px; border-radius: 50px;
+            font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-block;
+        }
+        .btn-sd-outline:hover { border-color: var(--sd-secondary); background: #fff; color: #333; }
+
+        /* Visuals */
+        .sd-visual { position: relative; height: 400px; display: flex; align-items: center; justify-content: center; }
+        .sd-main-img { width: 90%; z-index: 2; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); }
+        
+        .sd-float-card {
+            position: absolute; background: #fff; padding: 12px 20px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); font-weight: 700; z-index: 3;
+            display: flex; align-items: center; gap: 10px; font-size: 14px; border: 1px solid #f0f0f0;
+        }
+        .card-shop { top: 20%; left: -5%; animation: sdFloat 5s infinite; color: var(--sd-secondary); }
+        .card-cms { bottom: 20%; right: -5%; animation: sdFloat 6s infinite reverse; color: var(--sd-primary); }
+
+        /* --- 3. SERVICES SECTION --- */
+        .section-padding { padding: 80px 0; }
+        .bg-light-sd { background: var(--sd-bg-light); }
+
+        .sd-card {
+            background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #eee;
+            transition: 0.3s; height: 100%; position: relative; overflow: hidden;
+        }
+        .sd-card:hover {
+            transform: translateY(-10px); border-color: var(--sd-primary);
+            box-shadow: 0 15px 35px rgba(70, 135, 237, 0.1);
+        }
+        .sd-icon {
+            width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px; color: #fff;
+        }
+        .bg-blue { background: linear-gradient(135deg, #4687ed, #2b5db8); }
+        .bg-yellow { background: linear-gradient(135deg, #ffc107, #ff9800); }
+
+        /* --- 4. PROCESS & TECH --- */
+        .process-step {
+            background: #fff; padding: 25px; border-radius: 15px; border: 1px solid #f0f0f0;
+            text-align: center; transition: 0.3s; height: 100%;
+        }
+        .process-step:hover { border-color: var(--sd-secondary); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .step-num { font-size: 40px; font-weight: 900; opacity: 0.1; color: var(--sd-primary); margin-bottom: 10px; }
+
+        .tech-item {
+            background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee;
+            text-align: center; transition: 0.3s; margin-bottom: 20px;
+        }
+        .tech-item:hover { transform: scale(1.05); border-color: var(--sd-primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* --- 5. STATS --- */
+        .stat-box { text-align: center; padding: 20px; }
+        .stat-box h3 { font-size: 40px; font-weight: 800; color: var(--sd-primary); margin-bottom: 5px; }
+        .stat-box span { color: var(--sd-secondary); }
+
+        /* --- 6. CTA & FAQ --- */
+        .sd-cta {
+            background: linear-gradient(135deg, var(--sd-primary), #2b5db8);
+            padding: 80px 0; color: #fff; margin-top: 50px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(70, 135, 237, 0.08); color: var(--sd-primary); box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; }
+
+        /* --- 7. MODAL --- */
+        .magic-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; }
+        .magic-overlay.active { display: flex; }
+        .magic-container { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .magic-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 22px; cursor: pointer; }
+        .magic-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
+        .btn-magic { width: 100%; padding: 12px; background: var(--sd-primary); color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+
+        /* --- 8. MOBILE RESPONSIVE --- */
+        @media (max-width: 991px) {
+            .sd-hero { padding-top: 100px; text-align: center; }
+            .sd-title { font-size: 2.5rem; }
+            .sd-desc { margin: 0 auto 30px auto; }
+            .sd-btn-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+            .btn-sd-blue, .btn-sd-outline { width: 80%; margin: 0 !important; }
+            
+            .sd-visual { height: 350px; margin-bottom: 40px; }
+            .sd-main-img { width: 70%; }
+            .sd-float-card { padding: 10px; font-size: 12px; }
+        }
+    </style>
+<body>
+<div id="dynamic-header-container"></div>
+
+
+
+
+
+<section class="about-banner" style="background-image: url('Image/hero1.png');">
+    <div class="container">
+        
+        <div class="text-content">
+            <h1>Shopify & Drupal</h1>
+            <p class="subtitle">
+                Building secure stores and robust CMS platforms.
+            </p>
+            
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>›</span> 
+                Shopify & Drupal
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <div class="tech-ring">
+                <div class="ring-1"></div> <div class="ring-2"></div> <div class="ring-3"></div> <div class="particle p1"></div>
+                <div class="particle p2"></div>
+                <div class="particle p3"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+    <section class="sd-hero">
+        <div class="sd-blob blob-1"></div>
+        <div class="sd-blob blob-2"></div>
+
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
+                    <div class="sd-visual sd-anim-zoom">
+                        <img src="Image/Services/sho-dur.png" alt="Shopify Drupal" class="sd-main-img sd-floating">
+                        <div class="sd-float-card card-shop"><i class="fas fa-shopping-bag"></i> Shopify Store</div>
+                        <div class="sd-float-card card-cms"><i class="fas fa-layer-group"></i> Drupal CMS</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="sd-anim-up">
+                        <span class="sd-badge"><i class="fas fa-code-branch"></i> Web Solutions</span>
+                        <h1 class="sd-title">Scale with <br><span class="sd-highlight">Shopify & Drupal</span></h1>
+                        <p class="sd-desc">
+                            Whether you need a high-converting Shopify store or a secure, enterprise-level Drupal CMS, we build platforms that drive growth and stability for your business.
+                        </p>
+                        
+                        <div class="sd-btn-group">
+                            <a href="contact.html" class="btn-sd-blue" onclick="openBagModal('Web Development')">Start Project <i class="fas fa-arrow-right ms-2"></i></a>
+                            <a href="#services" class="btn-sd-outline ms-3">Our Services</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-box sd-anim-up">
+                        <h3>Secure</h3>
+                        <p>Enterprise Grade Security</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box sd-anim-up">
+                        <h3>Fast</h3>
+                        <p>Optimized for Speed</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-box sd-anim-up">
+                        <h3>Scalable</h3>
+                        <p>Grows with Business</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-sd" id="services">
+        <div class="container">
+            <div class="text-center mb-5 sd-anim-up">
+                <h2 class="fw-bold" style="color:var(--sd-dark)">Our Core <span class="sd-highlight">Expertise</span></h2>
+                <p class="text-muted">Specialized development for modern web needs.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="sd-card sd-anim-up">
+                        <div class="sd-icon bg-yellow"><i class="fas fa-shopping-cart"></i></div>
+                        <h4>Shopify Setup</h4>
+                        <p>Full store setup, theme configuration, and payment gateway integration for quick launch.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="sd-card sd-anim-up">
+                        <div class="sd-icon bg-blue"><i class="fas fa-paint-brush"></i></div>
+                        <h4>Shopify Custom Design</h4>
+                        <p>Customizing Liquid themes to match your brand identity and improve user experience.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="sd-card sd-anim-up">
+                        <div class="sd-icon bg-yellow"><i class="fas fa-plug"></i></div>
+                        <h4>Shopify Apps</h4>
+                        <p>Developing private or public apps to extend store functionality and automate tasks.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="sd-card sd-anim-up">
+                        <div class="sd-icon bg-blue"><i class="fab fa-drupal"></i></div>
+                        <h4>Drupal Development</h4>
+                        <p>Building complex, content-heavy websites with the robust Drupal 9/10 CMS architecture.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="sd-card sd-anim-up">
+                        <div class="sd-icon bg-yellow"><i class="fas fa-shield-alt"></i></div>
+                        <h4>Drupal Security</h4>
+                        <p>Enterprise-level security audits and updates to keep your data safe and compliant.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="sd-card sd-anim-up">
+                        <div class="sd-icon bg-blue"><i class="fas fa-sync"></i></div>
+                        <h4>Migration & Support</h4>
+                        <p>Migrating to Shopify or upgrading Drupal versions with zero downtime and full support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 sd-anim-up">
+                <h2 class="fw-bold">Development <span style="color:var(--sd-primary)">Process</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6"><div class="process-step sd-anim-up"><h1 class="step-num">01</h1><h5>Plan</h5><p class="small text-muted">Req. Analysis.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step sd-anim-up"><h1 class="step-num">02</h1><h5>Build</h5><p class="small text-muted">Dev & Theme.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step sd-anim-up"><h1 class="step-num">03</h1><h5>Test</h5><p class="small text-muted">QA & Security.</p></div></div>
+                <div class="col-lg-3 col-md-6"><div class="process-step sd-anim-up"><h1 class="step-num">04</h1><h5>Live</h5><p class="small text-muted">Launch & Support.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light-sd">
+        <div class="container">
+            <div class="text-center mb-5 sd-anim-up">
+                <h2 class="fw-bold">Technology <span style="color:var(--sd-secondary)">Stack</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-6 col-md-2"><div class="tech-item sd-anim-up"><i class="fab fa-shopify fa-2x text-success"></i><p class="small mt-2 mb-0">Shopify</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item sd-anim-up"><i class="fab fa-drupal fa-2x text-primary"></i><p class="small mt-2 mb-0">Drupal</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item sd-anim-up"><i class="fab fa-php fa-2x text-dark"></i><p class="small mt-2 mb-0">PHP</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item sd-anim-up"><i class="fas fa-database fa-2x text-warning"></i><p class="small mt-2 mb-0">MySQL</p></div></div>
+                <div class="col-6 col-md-2"><div class="tech-item sd-anim-up"><i class="fas fa-code fa-2x text-danger"></i><p class="small mt-2 mb-0">Liquid</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sd-cta sd-anim-up">
+        <div class="container text-center">
+            <h2>Ready to Build Your Platform?</h2>
+            <p class="mb-4 opacity-75">Let's discuss your E-Commerce or CMS requirements.</p>
+            <a href="contact.html" class="btn-sd-blue" style="background: #fff; color: var(--sd-primary);" onclick="openBagModal('Web Quote')">Get Free Quote</a>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5 sd-anim-up">
+                <h2 class="fw-bold">Common <span class="text-primary">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 sd-anim-up">
+                    <div class="accordion" id="sdAccordion">
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q1"><strong>Is Shopify better than WooCommerce?</strong></button></h2>
+                            <div id="q1" class="accordion-collapse collapse show"><div class="accordion-body">Shopify is a hosted solution (easier, secure, monthly fee), while WooCommerce is self-hosted (more control, technical maintenance). We help you choose the best fit.</div></div>
+                        </div>
+                        <div class="accordion-item mb-3 border-0 shadow-sm rounded">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#q2"><strong>Is Drupal secure?</strong></button></h2>
+                            <div id="q2" class="accordion-collapse collapse"><div class="accordion-body">Yes, Drupal is known for its enterprise-grade security and is used by governments and large corporations worldwide.</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="magicModal" class="magic-overlay">
+        <div class="magic-container">
+            <button class="magic-close" onclick="closeMagicModal()"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-3">
+                <img src="Image/mascot.png" alt="Gudda" style="width: 80px;">
+            </div>
+            <div class="form-header text-center mb-3">
+                <h4>💻 Build: <span id="magicJobTitle">Web Platform</span></h4>
+            </div>
+            <form id="magicCareerForm">
+                <div class="row g-2">
+                    <input type="hidden" id="magicPosition">
+                    <div class="col-md-6"><input type="text" class="magic-input" placeholder="Name" required></div>
+                    <div class="col-md-6"><input type="tel" class="magic-input" placeholder="Phone" required></div>
+                    <div class="col-12"><input type="email" class="magic-input" placeholder="Email" required></div>
+                    <div class="col-12"><textarea class="magic-input" rows="2" placeholder="Project details..."></textarea></div>
+                    <div class="col-12"><button type="submit" class="btn-magic">Start Project</button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+<div id="dynamic-footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrip.js"></script>
+    <script src="js/header.js"></script>
+    <script>
+        /* =========================================
+           SCROLL ANIMATION LOGIC
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active'); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.sd-anim-up, .sd-anim-zoom, .sd-card, .process-step, .tech-item, .stat-box').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        /* =========================================
+           MODAL LOGIC
+           ========================================= */
+        function openBagModal(title) {
+            document.getElementById('magicJobTitle').innerText = title;
+            document.getElementById('magicPosition').value = title;
+            document.getElementById('magicModal').classList.add('active');
+        }
+        function closeMagicModal() {
+            document.getElementById('magicModal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>
